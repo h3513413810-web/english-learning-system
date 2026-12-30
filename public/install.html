@@ -1,0 +1,84 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>安装到手机桌面 · 英语学习系统</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a5a68">
+<script>
+/* 桌面图标直达学习首页：
+   - 已安装的 App（standalone）打开到本页 -> 立刻回首页
+   - 旧版手动添加的桌面快捷方式指向 install.html（无参数）-> 立刻回首页
+   - 只有从学习页「装到桌面」主动进来（?install=1）才停留在安装页 */
+(function(){
+  var q=new URLSearchParams(location.search);
+  var standalone=window.matchMedia('(display-mode: standalone)').matches
+    ||window.matchMedia('(display-mode: fullscreen)').matches
+    ||window.matchMedia('(display-mode: minimal-ui)').matches
+    ||window.navigator.standalone===true;
+  var installed=false;
+  try{installed=localStorage.getItem('els-installed')==='1';}catch(e){}
+  if(standalone||installed&&q.get('install')!=='1'||q.get('install')!=='1'){
+    location.replace('./index.html');return;
+  }
+  if(navigator.getInstalledRelatedApps){
+    navigator.getInstalledRelatedApps().then(function(apps){
+      if(apps&&apps.length){try{localStorage.setItem('els-installed','1');}catch(e){}
+        var m=document.getElementById('msg');if(m)m.textContent='检测到已经安装，回到桌面点图标即可直达学习首页。';}
+    }).catch(function(){});
+  }
+})();
+</script>
+<style>body{font-family:system-ui,"Microsoft YaHei",sans-serif;background:#edf2f1;color:#14262e;margin:0;padding:24px 18px;line-height:1.7}
+.card{background:#fff;border-radius:18px;padding:22px;max-width:520px;margin:auto;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+img{width:88px;height:88px;border-radius:20px}h1{font-size:22px;margin:12px 0 4px}
+button{display:block;width:100%;border:0;border-radius:999px;background:#fff;color:#0a5a68;border:2px solid #0a5a68;font-size:17px;font-weight:700;padding:14px;margin:16px 0}
+a.enter{display:block;text-align:center;border-radius:999px;background:#0a5a68;color:#fff;text-decoration:none;font-size:19px;font-weight:800;padding:16px;margin:18px 0 6px;box-shadow:0 4px 14px rgba(10,90,104,.35)}
+ol{padding-left:22px}.tip{background:#eef6f5;border-radius:12px;padding:12px 14px;font-size:14px}
+#msg{font-weight:700;color:#0a5a68;min-height:1.7em}
+#els-install-modal{position:fixed;inset:0;z-index:10001;background:rgba(10,25,30,.55);display:flex;align-items:flex-end;justify-content:center}
+#els-install-modal .box{background:#fff;color:#14262e;width:min(94vw,520px);max-height:86dvh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));line-height:1.75}
+#els-install-modal h2{font-size:19px;margin:0 0 8px}#els-install-modal ol{padding-left:22px;margin:8px 0}
+#els-install-modal .ok{display:block;width:100%;border:0;border-radius:999px;background:#0a5a68;color:#fff;font-size:16px;font-weight:700;padding:13px;margin-top:14px}
+#els-install-modal .go{display:block;text-align:center;border-radius:999px;background:#0a5a68;color:#fff;text-decoration:none;font-size:16px;font-weight:800;padding:13px;margin-top:14px}</style></head><body>
+<div class="card"><img src="icon-512.png" alt="英语学习系统图标">
+<h1>英语学习系统</h1><p>装到手机桌面后点图标直接进学习首页，像 App 一样用；离线、语音、管理页都在，进度和网页版同一个地方，不用搬。</p>
+<a class="enter" href="./index.html">▶ 进入学习</a>
+<button id="installBtn">一键安装到桌面</button><p id="msg"></p>
+<div id="manual"><p><b>如果一键按钮没反应，手动添加（重要：先进入学习首页再添加，这样桌面图标才直达首页）：</b></p><ol>
+<li>先点上面「进入学习」打开学习首页。</li>
+<li><b>小米浏览器：</b>在学习首页点底部菜单 →「添加至主屏幕」/「添加到桌面」→ 添加。</li>
+<li><b>Edge 手机版：</b>在学习首页点底部「…」→「添加至手机」/「添加到主屏幕」→ 添加。</li>
+<li><b>Chrome：</b>在学习首页点右上角菜单 →「安装应用」或「添加到主屏幕」。</li>
+<li><b>百度浏览器：</b>在学习首页点底部菜单 →「添加至主屏幕」；没有此项时复制网址到小米浏览器或 Edge 打开再添加。</li></ol>
+<p class="tip">以前添加的图标每次打开都停在安装页，是因为它记住了安装页地址。更新到本版后，再点那个旧图标会自动跳到学习首页，不用删；想换新图标，按上面步骤在学习首页重新添加一次即可。</p></div>
+<p class="tip">装好后第一次打开请联网等加载完成，之后断网也能学；听过的语音断网可播，没听过的先联网听一次。进度保存在这台手机浏览器里，清理浏览器数据会丢，建议定期在「管理」导出备份，备份可与网页版互通导入。之后有新版，打开时会提示更新，点一下就升，不用重装。</p>
+</div>
+<script>
+var deferred=null,msg=document.getElementById('msg');
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;msg.textContent='可以一键安装，点上面的按钮。';});
+window.addEventListener('appinstalled',function(){try{localStorage.setItem('els-installed','1');}catch(e){}msg.textContent='已安装到桌面，回到桌面点图标直达学习首页。';});
+function browserSteps(){
+ var ua=navigator.userAgent||'';
+ if(/MicroMessenger/i.test(ua))return{name:'微信',steps:['微信里不能直接装到桌面。','点右上角「…」→「在浏览器打开」，用小米浏览器或 Edge 打开学习首页。','再点底部菜单 →「添加至主屏幕」→ 添加。']};
+ if(/MiuiBrowser|XiaoMi|MiBrowser/i.test(ua))return{name:'小米浏览器',steps:['先点下面「去学习首页」（在安装页添加，图标会记住安装页）。','在学习首页点浏览器底部菜单（≡ 或更多）。','点「添加至主屏幕」或「添加到桌面」。','点「添加」，回到桌面点「英语学习」图标，直达学习首页。']};
+ if(/baidubrowser|BIDUBrowser|baiduboxapp/i.test(ua))return{name:'百度浏览器',steps:['先点下面「去学习首页」。','在学习首页点浏览器底部菜单 →「添加至主屏幕」→ 添加。','如果菜单里没有这一项：复制学习首页网址，到小米浏览器或 Edge 打开，再点底部菜单「添加至主屏幕」。']};
+ if(/EdgA|EdgiOS|Edge/i.test(ua))return{name:'Edge 手机版',steps:['先点下面「去学习首页」。','在学习首页点浏览器底部「…」。','点「添加至手机」或「添加到主屏幕」→ 添加。','回到桌面点图标，直达学习首页。']};
+ if(/Chrome|CriOS/i.test(ua))return{name:'Chrome',steps:['先点下面「去学习首页」。','在学习首页点右上角菜单「⋮」。','点「安装应用」或「添加到主屏幕」→ 安装/添加。','回到桌面点图标，直达学习首页。']};
+ return{name:'当前浏览器',steps:['先点下面「去学习首页」。','在学习首页点浏览器菜单（底部或右上角的「…」/「≡」）。','找「添加至主屏幕」「添加到桌面」或「安装应用」，点它。','没有这一项时，复制学习首页网址到小米浏览器或 Edge 打开，再按上面添加。']};
+}
+function showManual(){
+ if(document.getElementById('els-install-modal'))return;
+ var b=browserSteps();
+ var m=document.createElement('div');m.id='els-install-modal';m.setAttribute('role','dialog');m.setAttribute('aria-label','手动装到桌面步骤');
+ m.innerHTML='<div class="box"><h2>装到桌面（'+b.name+'）</h2><p>这个浏览器没有一键安装，按下面步骤手动添加，一分钟就好。添加后桌面图标直达学习首页，之后更新不用重装。</p><ol>'+
+  b.steps.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ol>'+
+  '<a class="go" href="./index.html">去学习首页添加</a>'+
+  '<button type="button" class="ok" style="background:#fff;color:#0a5a68;border:2px solid #0a5a68">知道了</button></div>';
+ m.addEventListener('click',function(e){if(e.target===m||e.target.className==='ok')m.remove();});
+ document.body.appendChild(m);
+ msg.textContent='已弹出'+b.name+'手动添加步骤。';
+}
+document.getElementById('installBtn').onclick=function(){
+ if(window.matchMedia('(display-mode: standalone)').matches){location.replace('./index.html');return;}
+ if(deferred){deferred.prompt();deferred.userChoice.then(function(c){if(c.outcome==='accepted'){msg.textContent='正在安装，回到桌面点图标直达学习首页。';}else{showManual();}deferred=null;});}
+ else{showManual();}};
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('service-worker.js').catch(function(){});}
+</script></body></html>

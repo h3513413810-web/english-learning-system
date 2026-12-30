@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>管理 · 英语学习系统</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<style>
+  body{margin:0;background:#edf2f1;color:#14262e;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+  main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+  h1{font-size:22px;margin:8px 0 4px}.sub{color:#5d707a;font-size:14px;line-height:1.6}
+  .card{background:#fff;border-radius:16px;padding:18px;margin-top:16px;box-shadow:0 1px 4px rgba(20,38,46,.08)}
+  .card h2{font-size:17px;margin:0 0 6px}.card p{font-size:14px;color:#41565f;line-height:1.7;margin:6px 0}
+  button{border:0;border-radius:999px;background:#0a5a68;color:#fff;font-size:15px;font-weight:600;padding:12px 24px;min-height:48px;margin:8px 8px 0 0;cursor:pointer}
+  button.ghost{background:#dceeed;color:#0a5a68}
+  .out{font-size:14px;line-height:1.8;margin-top:10px;white-space:pre-wrap;word-break:break-all}
+  a.back{color:#0a5a68;font-weight:600;text-decoration:none;font-size:15px}
+  .ok{color:#137547}.warn{color:#b26a00}.bad{color:#b3261e}
+  .native-test{margin-top:14px;border-top:1px solid #e3ecea;padding-top:12px}
+  .native-test audio{width:100%;margin:6px 0 2px}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="index.html">← 回到学习</a>
+  <h1>管理</h1>
+  <p class="sub">这里所有操作都只需要点按钮，不需要懂编程。当前版本 <b id="ver">读取中…</b></p>
+
+  <section class="card">
+    <h2>① 备份学习数据</h2>
+    <p>把学习进度、单词本、错题和全部设置导出成带时间和版本号的 JSON 文件。进度仅保存在当前浏览器本地，清理浏览器数据或换设备会丢失——建议每周导出一次，换设备前务必导出。</p>
+    <button id="btn-export">导出备份</button>
+    <div class="out" id="out-export"></div>
+  </section>
+
+  <section class="card">
+    <h2>② 恢复学习数据</h2>
+    <p>换了电脑或重新安装后，选之前导出的备份文件即可恢复。导入会校验格式、版本和导出时间：损坏文件、更新版本导出的文件会被拒绝；比本机数据更旧的备份会先提醒确认，防止旧备份覆盖新进度。恢复前会自动快照当前数据。</p>
+    <button id="btn-import">选择备份文件恢复</button>
+    <input type="file" id="file-import" accept=".json,application/json" hidden />
+    <div class="out" id="out-import"></div>
+  </section>
+
+  <section class="card">
+    <h2>③ 检查更新（安全更新）</h2>
+    <p>联网时点一下：先自动保存一份学习数据快照，再检查并应用新版本。更新不会删除学习数据；新版有问题可用下面「一键回退」。</p>
+    <button id="btn-update">检查并安全更新</button>
+    <div class="out" id="out-update"></div>
+  </section>
+
+  <section class="card">
+    <h2>③·二 离线语音（精简版说明）</h2>
+    <p>当前是 EdgeOne 精简版：为减小部署包，未包含约 90MB 的离线神经大模型，所以这里没有离线语音包可下载。优质人声听过/预取过的会自动缓存到本机，断网可播已缓存的；没听过的句子断网前需先联网听一次。完整版（含离线大模型）仍保留在云盘完整包中。</p>
+    <button id="btn-offline-voice">查看说明</button>
+    <div class="out" id="out-offline-voice"></div>
+  </section>
+
+  <section class="card">
+    <h2>④ 自检与修复</h2>
+    <p>软件打不开、没声音、内容不显示时，先点自检，它会用中文告诉你哪里有问题。</p>
+    <button id="btn-check">开始自检</button>
+    <button class="ghost" id="btn-core-check">核心模块自检</button>
+    <button class="ghost" id="btn-voice-diag">语音诊断</button>
+    <button class="ghost" id="btn-fix-voice">修复语音设置</button>
+    <button class="ghost" id="btn-fix-data">修复损坏数据</button>
+    <button class="ghost" id="btn-fix-sw">重注册离线服务并刷新</button>
+    <button class="ghost" id="btn-restore-snap">恢复自动快照</button>
+    <button class="ghost" id="btn-clear-cache">清软件缓存并重新加载</button>
+    <button class="ghost" id="btn-clear-audio">清空语音缓存</button>
+    <div class="out" id="out-fix"></div>
+    <div class="out" id="out-audio-cache">优质人声缓存：正在统计…</div>
+    <div class="out" id="out-check"></div>
+    <div class="out" id="out-voice"></div>
+    <div class="native-test">
+      <p><b>原生播放器测试</b>（区分是接口问题还是播放被拦截）：手动点下面播放器的播放键，能出声说明音频本身没问题；再点「程序播放测试」，对比结果截图发给航航。</p>
+      <p>音源1·Google高清（函数代理，当前默认）：</p>
+      <audio id="native-1" controls preload="none" playsinline src="/api/tts?src=google&q=Hello%2C%20this%20is%20a%20voice%20test."></audio>
+      <p>音源2·男声高清（函数代理）：</p>
+      <audio id="native-2" controls preload="none" playsinline src="/api/tts?src=male&q=Hello%2C%20this%20is%20a%20voice%20test."></audio>
+      <button class="ghost" id="btn-play-test-1">程序播放测试音源1·Google高清函数代理</button>
+      <button class="ghost" id="btn-play-test-2">程序播放测试音源2·男声高清</button>
+      <div class="out" id="out-play-test"></div>
+    </div>
+    <script src="assets/app-voice.js"></script>
+    <script>
+    function refreshAudioCache(){
+      var el=document.getElementById("out-audio-cache");
+      if(window.__neuralTts&&window.__neuralTts.audioCacheStats){
+        window.__neuralTts.audioCacheStats().then(function(st){
+          var kb=st.bytes<1048576?Math.max(st.bytes?1:0,Math.round(st.bytes/1024))+" KB":(st.bytes/1048576).toFixed(1)+" MB";
+          el.textContent="优质人声缓存：已缓存 "+st.count+" 条音频，约 "+kb+"。听过和预取过的断网也能秒播；清空只删音频，不删学习进度。";
+        });
+      } else el.textContent="语音模块没加载上，刷新后再看缓存。";
+    }
+    refreshAudioCache();
+    document.getElementById("btn-clear-audio").addEventListener("click", function(){
+      if(window.__neuralTts&&window.__neuralTts.clearAudioCache){
+        window.__neuralTts.clearAudioCache().then(function(){
+          document.getElementById("out-audio-cache").textContent="语音缓存已清空（学习进度不受影响），听过的词下次联网重新缓存。";
+        });
+      }
+    });
+    function wireNative(id,label){
+      var a=document.getElementById(id), out=document.getElementById("out-play-test");
+      a.addEventListener("playing",function(){ out.textContent="✓ "+label+"原生播放器：正在播放（音频本身没问题）"; });
+      a.addEventListener("error",function(){
+        var code=a.error&&a.error.code;
+        out.textContent="✗ "+label+"原生播放器：加载失败（错误码 "+(code||"?")+"，"+(code===2?"网络问题":code===3?"解码失败":code===4?"格式或地址不支持":"未知")+"）";
+      },true);
+    }
+    wireNative("native-1","音源1·Google高清函数代理"); wireNative("native-2","音源2·男声高清");
+    function progTest(url,label){
+      var out=document.getElementById("out-play-test");
+      out.textContent=label+"程序播放中…";
+      if(window.__neuralTts&&window.__neuralTts.testPlay){
+        window.__neuralTts.testPlay(url,label,function(t){ out.textContent=t; });
+      } else out.textContent="语音模块没加载上，请刷新后再试。";
+    }
+    document.getElementById("btn-play-test-1").addEventListener("click",function(){
+      progTest("/api/tts?src=google&q=Hello%2C%20this%20is%20a%20voice%20test.","音源1·Google高清函数代理");
+    });
+    document.getElementById("btn-play-test-2").addEventListener("click",function(){
+      progTest("/api/tts?src=male&q=Hello%2C%20this%20is%20a%20voice%20test.","音源2·男声高清函数代理");
+    });
+    document.getElementById("btn-voice-diag").addEventListener("click", function(){
+      var out = document.getElementById("out-voice");
+      out.textContent = "正在逐项测试语音，请等几秒…";
+      if (window.__neuralTts && window.__neuralTts.diagnose) {
+        window.__neuralTts.diagnose(function(t){ out.textContent = t + "\n测完截图发给航航即可。"; });
+      } else out.textContent = "语音模块没加载上，请刷新后再试。";
+    });
+    </script>
+    <p>说明：清软件缓存只清软件文件，不会清学习进度，也不会清已缓存的优质人声；要清语音用「清空语音缓存」。如果自检说数据有问题，先导出备份，再联系航航处理，不要自己删文件。</p>
+  </section>
+
+  <section class="card">
+    <h2>④·二 存储占用与离线包</h2>
+    <p>看本机存了多少、离线包齐不齐，清理更旧的软件缓存（保留当前版、上一版、语音缓存和学习进度）。</p>
+    <button id="btn-storage">查看存储占用</button>
+    <button class="ghost" id="btn-check-offline">检查并更新离线包</button>
+    <button class="ghost" id="btn-clear-old">清理旧缓存</button>
+    <div class="out" id="out-storage"></div>
+  </section>
+
+  <section class="card">
+    <h2>④·三 诊断信息</h2>
+    <p>打不开、没声音、加载卡住时，点下面复制诊断信息（版本号、缓存状态、存储配额、最近一次错误），粘贴发给航航排查。</p>
+    <button id="btn-copy-diag">一键复制诊断信息</button>
+    <div class="out" id="out-diag"></div>
+  </section>
+
+  <section class="card">
+    <h2>④·四 重置全部学习进度</h2>
+    <p>清空全部学习进度、单词本和错题，回到刚开始的状态。重置前会自动导出一份备份并保存快照；需要两次确认，误删可用备份恢复。</p>
+    <button id="btn-reset" style="background:#b3261e">重置全部学习进度</button>
+    <div class="out" id="out-reset"></div>
+  </section>
+
+  <section class="card">
+    <h2>⑤ 版本与一键回退</h2>
+    <p>软件会自动保留上一版。更新后有问题，点「一键回退到上一版」即可切回上一版，学习数据不丢；想回来点「恢复最新版」。前提是这台设备打开过上一版（上一版缓存还在）。</p>
+    <button id="btn-rollback">一键回退到上一版</button>
+    <button class="ghost" id="btn-unrollback">恢复最新版</button>
+    <div class="out" id="out-version"></div>
+    <div class="out" id="out-rollback"></div>
+  </section>
+</main>
+<script src="assets/app-admin-core.js"></script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  function now(){ return new Date().toISOString(); }
+  function download(name, text){
+    var blob = new Blob([text], {type:"application/json"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function collectAll(){
+    var data = {};
+    for (var i=0;i<localStorage.length;i++){
+      var k = localStorage.key(i);
+      data[k] = localStorage.getItem(k);
+    }
+    return data;
+  }
+  function makeBackup(){
+    return window.ElsAdmin.makeBackup(localStorage, location.origin);
+  }
+  $("btn-export").addEventListener("click", function(){
+    try{
+      download(window.ElsAdmin.backupFileName(), makeBackup());
+      localStorage.setItem("els-last-backup-at", now());
+      $("out-export").innerHTML = '<span class="ok">备份文件已下载，请把它存到安全的地方（如网盘或发给自己）。</span>';
+    }catch(e){ $("out-export").innerHTML = '<span class="bad">导出失败：' + e.message + '</span>'; }
+  });
+  $("btn-import").addEventListener("click", function(){ $("file-import").click(); });
+  $("file-import").addEventListener("change", function(ev){
+    var f = ev.target.files[0]; if(!f) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var newerThan = localStorage.getItem("els-last-backup-at") ||
+        localStorage.getItem("els-auto-snapshot-at");
+      function doRestore(allowOlder){
+        download("english-learning-backup-before-restore-" + Date.now() + ".json", makeBackup());
+        var n = window.ElsAdmin.restoreBackup(localStorage, reader.result,
+          { newerThan: newerThan, allowOlder: allowOlder });
+        $("out-import").innerHTML = '<span class="ok">恢复成功，共恢复 ' + n + ' 项数据（恢复前已自动快照并下载了当前数据备份）。3 秒后回到学习页面…</span>';
+        setTimeout(function(){ location.href = "index.html"; }, 3000);
+      }
+      try{
+        // 先只校验不写入：格式/版本/时间/旧备份都在这里拦
+        window.ElsAdmin.parseBackup(reader.result, { newerThan: newerThan });
+        doRestore(false);
+      }catch(e){
+        if(e.code === "OLD_BACKUP" && confirm(e.message + "\n\n确定要用这份旧备份覆盖吗？")){
+          try{ doRestore(true); }
+          catch(e2){ $("out-import").innerHTML = '<span class="bad">恢复失败：' + e2.message + '。现有数据没有被改动。</span>'; }
+        }else{
+          $("out-import").innerHTML = '<span class="bad">恢复失败：' + e.message + '。你的现有数据没有被改动。</span>';
+        }
+      }
+    };
+    reader.readAsText(f);
+  });
+  function fetchVersion(){
+    return fetch("version.json?t=" + Date.now(), {cache:"no-store"}).then(function(r){
+      if(!r.ok) throw new Error("读不到版本信息（" + r.status + "）");
+      return r.json();
+    });
+  }
+  fetchVersion().then(function(v){
+    $("ver").textContent = "v" + v.appVersion + "（内容包 v" + v.contentVersion + "）";
+    $("out-version").textContent = "发布日期：" + v.releasedAt + "\n" + (v.notes || "");
+    localStorage.setItem("els-app-version", v.appVersion);
+  }).catch(function(){ $("ver").textContent = "离线或本地打开时读不到，联网后可查看"; });
+  $("btn-update").addEventListener("click", function(){
+    window.ElsAdmin.snapshot(localStorage, "before-update");
+    $("out-update").textContent = "已保存数据快照，正在检查…";
+    fetchVersion().then(function(v){
+      var cur = localStorage.getItem("els-app-version");
+      if(cur && cur !== v.appVersion){
+        $("out-update").innerHTML = '<span class="warn">有新版本 v' + v.appVersion + '。请按更新通知里的说明操作；学习数据保存在当前浏览器本地，更新不清除它；清浏览器数据或换设备会丢失，建议先备份。</span>';
+      }else{
+        $("out-update").innerHTML = '<span class="ok">已经是最新版本 v' + v.appVersion + '。</span>';
+      }
+      if("serviceWorker" in navigator){
+        navigator.serviceWorker.getRegistration().then(function(reg){ if(reg) reg.update(); });
+      }
+    }).catch(function(e){
+      $("out-update").innerHTML = '<span class="warn">检查失败（可能没联网）：' + e.message + '。离线学习不受影响。</span>';
+    });
+  });
+  var ASSETS = ["assets/app-main.js","assets/app-grammar.js","assets/app-formulas.js",
+    "assets/app-daily-words.js","assets/app-modules.js","assets/app-smart.js","assets/app-voice.js",
+    "manifest.webmanifest","service-worker.js","version.json"];
+  var DATA_KEYS = ["xiangmu-guanli-offline-db-v1","vocab-bank-v1","daily-words-v1",
+    "grammar-module-v1","formula-state-v1","modules-v1"];
+  $("btn-check").addEventListener("click", function(){
+    var lines = [];
+    var jobs = ASSETS.map(function(p){
+      return fetch(p, {method:"HEAD"}).then(function(r){ return [p, r.ok]; })
+        .catch(function(){ return [p, false]; });
+    });
+    Promise.all(jobs).then(function(results){
+      var missing = results.filter(function(r){ return !r[1]; }).map(function(r){ return r[0]; });
+      if(location.protocol === "file:"){
+        lines.push("△ 本地文件方式打开时浏览器不允许自检读取文件，这不代表文件缺失。能正常学习和播放语音就是文件齐全；部署成网址后自检可完整检查。");
+      }else{
+        lines.push(missing.length ? "✗ 缺少文件：" + missing.join("、") + "（请重新复制完整文件夹）"
+                                  : "✓ 软件文件齐全（" + results.length + " 项）");
+      }
+      var have = DATA_KEYS.filter(function(k){ return localStorage.getItem(k) !== null; });
+      lines.push(have.length ? "✓ 学习数据存在（" + have.length + "/" + DATA_KEYS.length + " 项有记录）"
+                             : "△ 还没有学习数据记录（第一次使用是正常的）");
+      var last = localStorage.getItem("els-last-backup-at");
+      lines.push(last ? "✓ 上次备份：" + last.slice(0,10) : "△ 还没有导出过备份，建议点上面的「导出备份」");
+      if("caches" in window){
+        return caches.keys().then(function(keys){
+          lines.push(keys.length ? "✓ 离线缓存已建立（" + keys.join("、") + "）"
+                                 : (location.protocol === "file:" ? "△ 本地文件方式不需要离线缓存，部署成网址后自动建立"
+                                                                  : "△ 离线缓存未建立（联网打开一次学习页即可自动建立）"));
+          $("out-check").textContent = lines.join("\n");
+        });
+      }
+      lines.push("△ 当前浏览器不支持离线缓存，建议用 Chrome 或 Edge 打开");
+      $("out-check").textContent = lines.join("\n");
+    });
+  });
+  $("btn-clear-cache").addEventListener("click", function(){
+    var done = function(){ location.href = "index.html"; };
+    if("caches" in window){
+      caches.keys().then(function(keys){
+        var prev = window.ElsAdmin.prevVersionCache(keys, "els-v1.3.8");
+        var keep = ["els-audio-cache-v3", "els-control-v1", prev];
+        return Promise.all(keys.filter(function(k){ return keep.indexOf(k) < 0; })
+          .map(function(k){ return caches.delete(k); }));
+      }).then(done).catch(done);
+    }else done();
+  });
+  // ---- v1.3.0/v1.3.1：安全更新 / 一键回退 / 真修复 / 离线语音包 ----
+  var E = window.ElsAdmin;
+  var CUR_CACHE = "els-v1.3.8";
+  function showRollbackState(){
+    if(!("caches" in window)){ $("out-rollback").textContent = "当前浏览器不支持离线缓存，回退不可用。"; return; }
+    Promise.all([caches.keys(), E.getRollback(caches)]).then(function(r){
+      var prev = E.prevVersionCache(r[0], CUR_CACHE);
+      $("out-rollback").textContent =
+        (r[1] ? "当前处于回退模式（上一版 " + r[1].replace("els-","") + "），点「恢复最新版」切回。\n" : "当前是最新版。\n") +
+        (prev ? "可回退的上一版：" + prev.replace("els-","") : "本机还没有上一版缓存（在这台设备更新过一次后才有）。");
+    });
+  }
+  showRollbackState();
+  $("btn-rollback").addEventListener("click", function(){
+    if(!("caches" in window)) return;
+    caches.keys().then(function(keys){
+      var prev = E.prevVersionCache(keys, CUR_CACHE);
+      if(!prev){ $("out-rollback").innerHTML = '<span class="warn">本机没有上一版缓存，无法回退。学习数据不受影响。</span>'; return; }
+      E.snapshot(localStorage, "before-rollback");
+      return E.setRollback(caches, prev).then(function(){
+        $("out-rollback").innerHTML = '<span class="ok">已切到上一版 ' + prev.replace("els-","") + '（数据已快照），正在重新打开…</span>';
+        setTimeout(function(){ location.href = "index.html"; }, 1200);
+      });
+    });
+  });
+  $("btn-unrollback").addEventListener("click", function(){
+    if(!("caches" in window)) return;
+    E.clearRollback(caches).then(function(){
+      $("out-rollback").innerHTML = '<span class="ok">已恢复最新版，正在重新打开…</span>';
+      setTimeout(function(){ location.href = "index.html"; }, 1200);
+    });
+  });
+  var VOICE_ASSETS = []; /* 精简版未包含离线神经大模型, 无离线包文件 */
+  $("btn-offline-voice").addEventListener("click", function(){
+    $("out-offline-voice").innerHTML = '<span class="warn">精简版未包含离线神经大模型，没有离线语音包可下载。优质人声听过/预取过的已自动缓存，断网可播已缓存的；没听过的先联网听一次即可。</span>';
+  });
+  $("btn-fix-voice").addEventListener("click", function(){
+    var removed = E.repairVoiceSettings(localStorage);
+    $("out-fix").innerHTML = '<span class="ok">语音设置已修复：清掉 ' + removed.length + ' 项旧偏好，回到手机默认①优质人声。回学习页点一句试听。</span>';
+  });
+  $("btn-fix-data").addEventListener("click", function(){
+    var r = E.repairData(localStorage);
+    $("out-fix").innerHTML = r.fixed.length
+      ? '<span class="ok">已修复 ' + r.fixed.length + ' 项损坏数据（原损坏内容已隔离保存为 .corrupt-backup，未删除）：' + r.fixed.join("、") + '。建议再用备份恢复。</span>'
+      : '<span class="ok">检查了 ' + r.checked + ' 项学习数据，没有损坏。</span>';
+  });
+  $("btn-fix-sw").addEventListener("click", function(){
+    $("out-fix").textContent = "正在重注册离线服务…";
+    var reg = ("serviceWorker" in navigator) ? navigator.serviceWorker.getRegistration() : Promise.resolve(null);
+    reg.then(function(r){ return r ? r.unregister() : null; })
+      .then(function(){ return navigator.serviceWorker.register("service-worker.js"); })
+      .then(function(){ $("out-fix").innerHTML = '<span class="ok">离线服务已重注册，正在刷新…</span>';
+        setTimeout(function(){ location.reload(); }, 800); })
+      .catch(function(e){ $("out-fix").innerHTML = '<span class="bad">重注册失败：' + e.message + '</span>'; });
+  });
+  $("btn-restore-snap").addEventListener("click", function(){
+    var info = E.snapshotInfo(localStorage);
+    if(!info){ $("out-fix").innerHTML = '<span class="warn">还没有自动快照（打开学习页后每天自动存一次）。</span>'; return; }
+    if(!confirm("恢复 " + info.at.slice(0,16).replace("T"," ") + " 的自动快照（" + info.keys + " 项）？当前数据会被快照覆盖。")) return;
+    try{
+      var n = E.restoreSnapshot(localStorage);
+      $("out-fix").innerHTML = '<span class="ok">快照已恢复（' + n + ' 项），3 秒后回学习页…</span>';
+      setTimeout(function(){ location.href = "index.html"; }, 3000);
+    }catch(e){ $("out-fix").innerHTML = '<span class="bad">恢复失败：' + e.message + '</span>'; }
+  });
+  // ---- v1.3.1：存储占用/离线包/清旧缓存/诊断复制/重置/核心自检 ----
+  function fmtBytes(b){
+    if(b < 1024) return b + " B";
+    if(b < 1048576) return (b/1024).toFixed(1) + " KB";
+    return (b/1048576).toFixed(1) + " MB";
+  }
+  function cacheStats(){
+    if(!("caches" in window)) return Promise.resolve([]);
+    return caches.keys().then(function(keys){
+      return Promise.all(keys.map(function(k){
+        return caches.open(k).then(function(c){ return c.keys(); }).then(function(reqs){
+          return { name: k, count: reqs.length };
+        });
+      }));
+    });
+  }
+  $("btn-storage").addEventListener("click", function(){
+    var u = E.storageUsage(localStorage);
+    var lines = ["学习数据（localStorage）：" + u.keys + " 项，约 " + fmtBytes(u.bytes) +
+      "。进度仅保存在当前浏览器本地，清浏览器数据或换设备会丢失，建议定期导出备份。"];
+    var est = (navigator.storage && navigator.storage.estimate)
+      ? navigator.storage.estimate() : Promise.resolve(null);
+    Promise.all([est, cacheStats()]).then(function(r){
+      if(r[0] && r[0].quota)
+        lines.push("浏览器存储配额：已用约 " + fmtBytes(r[0].usage || 0) + " / 共约 " + fmtBytes(r[0].quota));
+      if(r[1].length) lines.push("离线缓存：" + r[1].map(function(c){
+        return c.name + "（" + c.count + " 个文件）"; }).join("、"));
+      else lines.push("离线缓存：暂无（联网打开一次学习页自动建立）");
+      $("out-storage").textContent = lines.join("\n");
+    });
+  });
+  $("btn-check-offline").addEventListener("click", function(){
+    var out = $("out-storage");
+    out.textContent = "正在检查离线包…";
+    var core = ["index.html","admin.html","assets/app-main.js","assets/app-grammar.js",
+      "assets/app-formulas.js","assets/app-daily-words.js","assets/app-modules.js",
+      "assets/app-smart.js","assets/app-voice.js","assets/app-admin-core.js"];
+    var swJob = ("serviceWorker" in navigator)
+      ? navigator.serviceWorker.getRegistration().then(function(reg){
+          return reg ? reg.update().then(function(){ return "离线服务已检查更新"; })
+                     : "离线服务未注册，刷新学习页后自动注册";
+        }).catch(function(e){ return "离线服务检查失败：" + e.message; })
+      : Promise.resolve("当前浏览器不支持离线服务");
+    Promise.all([swJob, ("caches" in window) ? caches.open(CUR_CACHE) : Promise.resolve(null)])
+      .then(function(r){
+        if(!r[1]){ out.textContent = r[0]; return; }
+        var c = r[1];
+        return Promise.all(core.map(function(path){
+          return c.match(path, {ignoreSearch:true}).then(function(hit){ return [path, !!hit]; });
+        })).then(function(results){
+          var missing = results.filter(function(x){ return !x[1]; }).map(function(x){ return x[0]; });
+          var voiceJob = Promise.all(VOICE_ASSETS.map(function(path){
+            return c.match(path, {ignoreSearch:true}).then(function(hit){ return !!hit; });
+          }));
+          return voiceJob.then(function(vhits){
+            var vHave = vhits.filter(Boolean).length;
+            var lines = [r[0],
+              missing.length ? "核心离线文件缺 " + missing.length + " 个，正在补下…" :
+                "✓ 核心离线文件齐全（" + core.length + " 个），断网可打开学习",
+              "离线语音：精简版未包含离线神经大模型，优质人声缓存断网可播已听过的"];
+            out.textContent = lines.join("\n");
+            if(missing.length){
+              return Promise.all(missing.map(function(path){ return c.add(path).catch(function(){}); }))
+                .then(function(){ out.textContent = lines.join("\n") + "\n已尝试补下缺失文件，联网状态下再点一次确认。"; });
+            }
+          });
+        });
+      }).catch(function(e){ out.textContent = "检查失败：" + e.message; });
+  });
+  $("btn-clear-old").addEventListener("click", function(){
+    if(!("caches" in window)){ $("out-storage").textContent = "当前浏览器不支持离线缓存。"; return; }
+    caches.keys().then(function(keys){
+      var prev = E.prevVersionCache(keys, CUR_CACHE);
+      var keep = [CUR_CACHE, "els-audio-cache-v3", "els-control-v1", prev];
+      var old = keys.filter(function(k){ return keep.indexOf(k) < 0; });
+      return Promise.all(old.map(function(k){ return caches.delete(k); })).then(function(){
+        $("out-storage").innerHTML = '<span class="ok">已清理 ' + old.length +
+          ' 个旧缓存' + (old.length ? "（" + old.join("、") + "）" : "") +
+          '。当前版、上一版（回退用）、语音缓存和学习进度都保留。</span>';
+      });
+    });
+  });
+  $("btn-copy-diag").addEventListener("click", function(){
+    var u = E.storageUsage(localStorage);
+    var lastErr = localStorage.getItem("els-last-error") || "（无记录）";
+    var est = (navigator.storage && navigator.storage.estimate)
+      ? navigator.storage.estimate() : Promise.resolve(null);
+    Promise.all([fetchVersion().catch(function(){ return null; }), est, cacheStats()])
+      .then(function(r){
+        var text = [
+          "英语学习系统诊断信息",
+          "版本：" + (r[0] ? "v" + r[0].appVersion + "（内容包 v" + r[0].contentVersion + "）" : "读不到（可能离线）"),
+          "时间：" + new Date().toLocaleString(),
+          "联网状态：" + (navigator.onLine ? "在线" : "离线"),
+          "浏览器：" + navigator.userAgent,
+          "学习数据：" + u.keys + " 项，约 " + fmtBytes(u.bytes),
+          "存储配额：" + (r[1] && r[1].quota ? "已用约 " + fmtBytes(r[1].usage || 0) + " / 共约 " + fmtBytes(r[1].quota) : "浏览器未提供"),
+          "离线缓存：" + (r[2].length ? r[2].map(function(c){ return c.name + "(" + c.count + ")"; }).join("、") : "无"),
+          "上次备份：" + (localStorage.getItem("els-last-backup-at") || "从未导出"),
+          "最近一次错误：" + lastErr
+        ].join("\n");
+        function done(ok){
+          $("out-diag").innerHTML = ok
+            ? '<span class="ok">诊断信息已复制，粘贴发给航航即可。</span>'
+            : '<span class="warn">自动复制没成功，请长按下面文字手动复制：</span>\n' + text;
+          if(ok) $("out-diag").textContent += "\n" + text;
+        }
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(false); });
+        }else{
+          var ta = document.createElement("textarea");
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          var ok = false;
+          try{ ok = document.execCommand("copy"); }catch(e){}
+          ta.remove(); done(ok);
+        }
+      });
+  });
+  $("btn-reset").addEventListener("click", function(){
+    if(!confirm("确定要重置全部学习进度吗？单词本、错题、XP 和全部进度都会清空。")) return;
+    var typed = prompt("这是第二次确认：请输入「重置」两个字，点确定后先自动导出备份，再清空进度。");
+    if(typed !== "重置"){
+      $("out-reset").innerHTML = '<span class="warn">已取消重置，进度没有改动。</span>';
+      return;
+    }
+    try{
+      download(E.backupFileName(), makeBackup());
+      var removed = E.resetProgress(localStorage);
+      $("out-reset").innerHTML = '<span class="ok">已导出备份并重置 ' + removed.length +
+        ' 项学习数据。3 秒后回学习页重新开始；想恢复就导入刚才的备份文件。</span>';
+      setTimeout(function(){ location.href = "index.html"; }, 3000);
+    }catch(e){ $("out-reset").innerHTML = '<span class="bad">重置失败：' + e.message + '</span>'; }
+  });
+  $("btn-core-check").addEventListener("click", function(){
+    var r = E.coreSelfCheck(localStorage);
+    $("out-check").textContent = "核心模块自检（数据读取与持久化）：\n" + r.lines.join("\n") +
+      "\n课程/目录/练习/错题/搜索的实际渲染请回学习页打开各模块确认；这里测的是它们的数据能不能读、能不能存。";
+  });
+  window.addEventListener("error", function(e){
+    try{
+      localStorage.setItem("els-last-error", JSON.stringify({
+        at: new Date().toISOString(), message: String(e.message || "").slice(0, 500),
+        online: navigator.onLine, ua: navigator.userAgent }));
+    }catch(err){}
+  });
+  if("serviceWorker" in navigator){
+    navigator.serviceWorker.register("service-worker.js").catch(function(){});
+  }
+})();
+</script>
+</body>
+</html>
