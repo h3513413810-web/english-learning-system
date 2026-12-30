@@ -74,9 +74,9 @@
     <div class="native-test">
       <p><b>原生播放器测试</b>（区分是接口问题还是播放被拦截）：手动点下面播放器的播放键，能出声说明音频本身没问题；再点「程序播放测试」，对比结果截图发给航航。</p>
       <p>音源1·Google高清（函数代理，当前默认）：</p>
-      <audio id="native-1" controls preload="none" playsinline src="/api/tts?src=google&q=Hello%2C%20this%20is%20a%20voice%20test."></audio>
+      <audio id="native-1" controls preload="none" playsinline src="https://calm-gnome-53f310.netlify.app/.netlify/functions/tts?src=google&q=Hello%2C%20this%20is%20a%20voice%20test."></audio>
       <p>音源2·男声高清（函数代理）：</p>
-      <audio id="native-2" controls preload="none" playsinline src="/api/tts?src=male&q=Hello%2C%20this%20is%20a%20voice%20test."></audio>
+      <audio id="native-2" controls preload="none" playsinline src="https://calm-gnome-53f310.netlify.app/.netlify/functions/tts?src=male&q=Hello%2C%20this%20is%20a%20voice%20test."></audio>
       <button class="ghost" id="btn-play-test-1">程序播放测试音源1·Google高清函数代理</button>
       <button class="ghost" id="btn-play-test-2">程序播放测试音源2·男声高清</button>
       <div class="out" id="out-play-test"></div>
@@ -117,10 +117,10 @@
       } else out.textContent="语音模块没加载上，请刷新后再试。";
     }
     document.getElementById("btn-play-test-1").addEventListener("click",function(){
-      progTest("/api/tts?src=google&q=Hello%2C%20this%20is%20a%20voice%20test.","音源1·Google高清函数代理");
+      progTest("https://calm-gnome-53f310.netlify.app/.netlify/functions/tts?src=google&q=Hello%2C%20this%20is%20a%20voice%20test.","音源1·Google高清函数代理");
     });
     document.getElementById("btn-play-test-2").addEventListener("click",function(){
-      progTest("/api/tts?src=male&q=Hello%2C%20this%20is%20a%20voice%20test.","音源2·男声高清函数代理");
+      progTest("https://calm-gnome-53f310.netlify.app/.netlify/functions/tts?src=male&q=Hello%2C%20this%20is%20a%20voice%20test.","音源2·男声高清函数代理");
     });
     document.getElementById("btn-voice-diag").addEventListener("click", function(){
       var out = document.getElementById("out-voice");

@@ -948,16 +948,26 @@
   function humanGender() { return lsGet("tts-human-gender", "female") === "male" ? "male" : "female"; }
   state.humanGender = humanGender;
   state.setHumanGender = function (g) { lsSet("tts-human-gender", g === "male" ? "male" : "female"); };
+  /* GitHub Pages 静态版: 本站无函数, 语音直连现有 Netlify 函数(主)/EdgeOne 函数(备)。
+     两函数均未返回 Access-Control-Allow-Origin(2026-12-30 实测), fetch 跨域读 blob 会被 CORS 拦;
+     但 <audio> 跨域播放不需要 CORS。故本版走直连播放+失败逐源切换, 不做 fetch 预取/入缓存,
+     靠函数 Cache-Control 一周的浏览器 HTTP 缓存加速重播。 */
+  var TTS_NETLIFY = "https://calm-gnome-53f310.netlify.app/.netlify/functions/tts";
+  var TTS_EDGEONE = "https://deploy-edgeone-v138-ealjbhkk.edgeone.dev/api/tts";
+  var TTS_CROSS_ORIGIN = true;
   function onlineSources(chunk, rate, gender) {
     var q = encodeURIComponent(chunk);
     if ((gender || humanGender()) === "male") return [
-      { name: "优质男声·高清", slow: true, url: "/api/tts?src=male&q=" + q },
-      { name: "优质男声·高清2", slow: true, url: "/api/tts?src=male-alt&q=" + q }
+      { name: "优质男声·高清(Netlify)", slow: true, url: TTS_NETLIFY + "?src=male&q=" + q },
+      { name: "优质男声·高清(EdgeOne备)", slow: true, url: TTS_EDGEONE + "?src=male&q=" + q },
+      { name: "优质男声·高清2(Netlify)", slow: true, url: TTS_NETLIFY + "?src=male-alt&q=" + q },
+      { name: "优质男声·高清2(EdgeOne备)", slow: true, url: TTS_EDGEONE + "?src=male-alt&q=" + q }
     ];
-    /* 实测对比: Google美式最快作默认直连, RV女声高清并行竞速下载取最快 */
     return [
-      { name: "优质女声·Google高清", url: "/api/tts?src=google&q=" + q },
-      { name: "优质女声·高清2", url: "/api/tts?src=female-alt&q=" + q }
+      { name: "优质女声·Google高清(Netlify)", url: TTS_NETLIFY + "?src=google&q=" + q },
+      { name: "优质女声·Google高清(EdgeOne备)", url: TTS_EDGEONE + "?src=google&q=" + q },
+      { name: "优质女声·高清2(Netlify)", url: TTS_NETLIFY + "?src=female-alt&q=" + q },
+      { name: "优质女声·高清2(EdgeOne备)", url: TTS_EDGEONE + "?src=female-alt&q=" + q }
     ];
   }
   /* ---------- 优质人声音频缓存(Cache Storage, 独立于软件缓存) ----------
@@ -1124,7 +1134,7 @@
     if (mode() !== "human" || navigator.onLine === false) return;
     if (Date.now() - lastWarmAt < 240000) return;
     lastWarmAt = Date.now();
-    try { fetch("/api/tts?src=warm", { credentials: "omit", cache: "no-store" }).catch(function () {}); } catch (e) {}
+    try { fetch(TTS_NETLIFY + "?src=warm", { credentials: "omit", cache: "no-store", mode: "no-cors" }).catch(function () {}); } catch (e) {}
   }
   state.warmVoice = warmVoice;
   setTimeout(warmVoice, 400);
@@ -1148,6 +1158,7 @@
     return p;
   }
   function prefetchTexts(texts, priority, gender, urgent) {
+    if (TTS_CROSS_ORIGIN) return; /* Pages版无CORS: 不预取, 点读直连播放 */
     if (mode() !== "human") return;
     try {
       var conn = navigator.connection || {};
@@ -1287,7 +1298,7 @@
     }
     /* 并行下载竞速(女声两源取最快), 到手先入缓存;
        预加载进行中/持久缓存已有时复用, 不重复下载(二次播放秒出) */
-    fetchChunkToCache(chunk, gender).then(function (blob) {
+    if (!TTS_CROSS_ORIGIN) fetchChunkToCache(chunk, gender).then(function (blob) {
       blobReady = blob;
       if (memAudio.has(audioCacheKey(chunk, gender))) { try { window.__elsCacheHitAt = Date.now(); } catch (e) {} }
       if (myGen !== gen) return;
@@ -1300,20 +1311,27 @@
     setTimeout(function () {
       if (myGen === gen && !started && blobReady) playBlob(blobReady);
     }, 1600);
-    /* 手势内同步直连第一高清源 */
-    playAudioUrl(sources[0].url, rate, myGen, "优质人声·高清", isMale ? 6500 : 4000,
-      function () { started = true; clearTimeout(loadToastTimer); }).then(function () {
+    /* 手势内同步直连第一高清源; Pages版失败逐源切换(Netlify->EdgeOne->备源) */
+    (function tryDirect(i) {
+      if (i >= sources.length) {
         directSettled = true;
-        if (!switched) finish(true);
-      }).catch(function (err) {
-        directSettled = true;
-        if (myGen !== gen) { finish(false, err); return; }
-        if (switched) return; /* 已切本地播, 等它结果 */
         if (blobReady) { playBlob(blobReady); return; }
-        if (blobErr) { finish(false, new Error(failMsg())); return; }
-        /* 下载还在路上, 等它到手播; 超时由 fetchHdRace 兜底报错 */
-        toast("高清语音还在加载…可点停止", true);
-      });
+        finish(false, new Error(failMsg())); return;
+      }
+      playAudioUrl(sources[i].url, rate, myGen, "优质人声·高清", isMale ? 6500 : 4000,
+        function () { started = true; clearTimeout(loadToastTimer); }).then(function () {
+          directSettled = true;
+          if (!switched) finish(true);
+        }).catch(function (err) {
+          if (myGen !== gen) { directSettled = true; finish(false, err); return; }
+          if (switched || started) { directSettled = true; return; }
+          if (blobReady) { directSettled = true; playBlob(blobReady); return; }
+          if (i + 1 < sources.length) { toast("当前语音源慢，正在切换备用高清源…", true); tryDirect(i + 1); return; }
+          directSettled = true;
+          if (blobErr || TTS_CROSS_ORIGIN) { finish(false, new Error(failMsg())); return; }
+          toast("高清语音还在加载…可点停止", true);
+        });
+    })(0);
     return out;
   }
   /* 点击手势内解锁音频, 避免浏览器拦截后续异步播放 */
@@ -1346,9 +1364,17 @@
       lines.push("优质人声缓存：" + st.count + " 条，约 " + fmtBytes(st.bytes) +
         (st.persistent ? "（已存手机，断网可播听过的）" : "（本浏览器只能临时缓存）"));
     }).catch(function () {});
-    sources.forEach(function (s) {
+    if (TTS_CROSS_ORIGIN) lines.push("语音走跨域直连播放(Netlify主/EdgeOne备); 函数无CORS头, 本版不做fetch缓存, 重播靠浏览器HTTP缓存。");
+    (TTS_CROSS_ORIGIN ? sources.slice(0, 2) : sources).forEach(function (s) {
       chain = chain.then(function () {
-        return fetchAudioBlob(s.url).then(function () {
+        var probe = TTS_CROSS_ORIGIN ? new Promise(function (res, rej) {
+          var a = new Audio(); var t = setTimeout(function () { rej(new Error("加载超时")); }, 8000);
+          a.preload = "metadata";
+          a.onloadedmetadata = function () { clearTimeout(t); res(); };
+          a.onerror = function () { clearTimeout(t); rej(new Error("音频加载失败")); };
+          a.src = s.url;
+        }) : fetchAudioBlob(s.url);
+        return probe.then(function () {
           lines.push("✓ " + s.name + " 能拿到声音");
         }).catch(function (e) {
           lines.push("✗ " + s.name + " 拿不到声音（" + friendlyError(e) + "）");

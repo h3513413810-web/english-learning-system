@@ -3,7 +3,7 @@
 const CACHE_VERSION = "els-v1.3.8";
 const AUDIO_CACHE = "els-audio-cache-v3"; // 高清音频缓存(v3起只存高清, 旧低清v1/v2激活时删除)
 const CONTROL_CACHE = "els-control-v1";   // 回退开关
-const ROLLBACK_URL = "/__els_rollback__";
+const ROLLBACK_URL = new URL("__els_rollback__", self.registration.scope).href;
 const CORE = [
   "./", "./index.html", "./admin.html", "./install.html", "./manifest.webmanifest",
   "./version.json", "./icon.webp", "./icon-192.png", "./icon-512.png",
@@ -43,7 +43,7 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/tts-") || url.pathname.startsWith("/api/") ||
-      url.pathname.startsWith("/__els_audio__/") || url.pathname === ROLLBACK_URL) return;
+      url.pathname.startsWith("/__els_audio__/") || url.href === ROLLBACK_URL) return;
   if (url.pathname.endsWith("/version.json")) {
     e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
     return;

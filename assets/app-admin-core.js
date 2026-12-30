@@ -8,7 +8,7 @@
   var SNAP_KEY = "els-auto-snapshot-v1";
   var SNAP_AT_KEY = "els-auto-snapshot-at";
   var CONTROL_CACHE = "els-control-v1";
-  var ROLLBACK_URL = "/__els_rollback__";
+  var ROLLBACK_URL = (typeof location !== "undefined") ? new URL("__els_rollback__", location.href).href : "/__els_rollback__";
   var AUDIO_CACHE = "els-audio-cache-v3";
   var DATA_KEYS = ["xiangmu-guanli-offline-db-v1", "vocab-bank-v1", "daily-words-v1",
     "grammar-module-v1", "formula-state-v1", "modules-v1"];
