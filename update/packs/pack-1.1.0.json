@@ -1,0 +1,727 @@
+{
+ "contentVersion": "1.1.0",
+ "notice": "内容扩充包1.1.0：按检查报告顺序补齐——高数计算成套与变限积分/面积体积/幂级数/克莱姆法则，英语阅读填空与匹配题型、听力判断正误，计算机应用题与新技术/国产芯片/WPS，英语整篇写作，机械实操识读。进度不动，错题与断点保留。",
+ "lessons": [
+  {
+   "title": "高数补课1·变限积分求导（考纲必考，课内原来没讲）",
+   "body": "先记住一句话：上限是 x 的积分，求导就是把被积函数里的 t 换成 x。下限是 x 时要加负号；上下限都是函数时，用链式法则。\n公式：d/dx ∫[a→x] f(t)dt = f(x)；d/dx ∫[x→b] f(t)dt = -f(x)；d/dx ∫[a→φ(x)] f(t)dt = f(φ(x))·φ'(x)。\n例1：求 d/dx ∫[0→x] (t²+1)dt。解：把 t 换成 x，得 x²+1。\n例2：求 d/dx ∫[0→x²] sin t dt。解：先换 t=x² 得 sin(x²)，再乘上限的导数 2x，得 2x·sin(x²)。这一步最容易漏乘。\n例3：求 d/dx ∫[x→1] e^t dt。解：下限是 x，加负号，得 -e^x。\n例4：F(x)=∫[0→x] (x-t)f(t)dt 求 F'(x)。解：先拆开：F(x)=x∫[0→x]f(t)dt-∫[0→x]t·f(t)dt。逐项求导：F'(x)=∫[0→x]f(t)dt + x·f(x) - x·f(x) = ∫[0→x]f(t)dt。注意被积函数里有 x 时不能直接套公式，要先拆。\n易错点：①上限是 x²、√x 这类函数时漏乘导数；②下限含 x 时忘负号；③被积函数含 x 时直接换元。\n自测：d/dx ∫[0→√x] cos t dt = cos(√x)·(1/(2√x))。"
+  },
+  {
+   "title": "高数补课2·平面图形面积与旋转体体积",
+   "body": "面积：曲线 y=f(x) 与 x 轴在 [a,b] 围成的面积 = ∫[a→b] |f(x)|dx。两条曲线之间：∫[a→b] |f(x)-g(x)|dx，先求交点定上下限，上减下。\n例1：y=x² 与 y=x 围成的面积。解：交点 x=0,1；在 [0,1] 上 x≥x²。面积=∫[0→1](x-x²)dx=[x²/2-x³/3]=1/2-1/3=1/6。\n例2：y=sin x 在 [0,π] 与 x 轴围成面积=∫[0→π]sin x dx=[-cos x]=2。\n旋转体体积（绕 x 轴）：V=π∫[a→b] f(x)²dx。记住是 f 的平方再乘 π。\n例3：y=√x 在 [0,1] 绕 x 轴旋转：V=π∫[0→1]x dx=π/2。\n例4：y=x 在 [0,2] 绕 x 轴（圆锥）：V=π∫[0→2]x²dx=π·8/3=8π/3。可用圆锥公式 (1/3)πr²h=(1/3)π·4·2=8π/3 验证。\n绕 y 轴时把 x 看成 y 的函数：V=π∫[c→d] x(y)²dy。\n易错点：①面积忘绝对值，曲线在轴下方算出负数；②体积忘平方或忘 π；③两曲线不求交点直接积分。"
+  },
+  {
+   "title": "高数补课3·幂级数收敛半径与收敛域",
+   "body": "幂级数 ∑aₙxⁿ 的收敛半径 R = lim |aₙ/aₙ₊₁|（比值法）。|x|<R 时绝对收敛，|x|>R 发散，端点 x=±R 要单独代入判断。\n例1：∑ xⁿ/n。aₙ=1/n，R=lim (n+1)/n=1。端点 x=1：∑1/n 发散；x=-1：∑(-1)ⁿ/n 收敛。所以收敛域 (-1,1)。\n例2：∑ xⁿ/n²。R=1。x=1：∑1/n² 收敛；x=-1：∑(-1)ⁿ/n² 绝对收敛。收敛域 [-1,1]。\n例3：∑ (x-2)ⁿ/3ⁿ。这是中心在 2 的幂级数，R=3，收敛区间 (-1,5)，端点代入都是 ∑(±1)ⁿ 发散，收敛域 (-1,5)。\n常用展开（背下来）：e^x=∑xⁿ/n!（全体实数）；sin x=x-x³/3!+x⁵/5!-…；cos x=1-x²/2!+x⁴/4!-…；1/(1-x)=∑xⁿ（|x|<1）；ln(1+x)=x-x²/2+x³/3-…（-1<x≤1）。\n易错点：①只求 R 不判端点；②中心不是 0 时区间平移写错；③aₙ 含阶乘时比值算反。"
+  },
+  {
+   "title": "高数补课4·克莱姆法则与逆矩阵",
+   "body": "克莱姆法则：n 个方程 n 个未知数，系数行列式 D≠0 时有唯一解，xᵢ=Dᵢ/D，其中 Dᵢ 是把 D 的第 i 列换成常数列得到的行列式。\n例1：解 x+y=3，x-y=1。D=|1 1;1 -1|=-2。D₁=|3 1;1 -1|=-4，x=(-4)/(-2)=2。D₂=|1 3;1 1|=-2，y=(-2)/(-2)=1。\n例2：2x+y=5，x+3y=5。D=2·3-1=5。D₁=|5 1;5 3|=10，x=2。D₂=|2 5;1 5|=5，y=1。\n逆矩阵：二阶 A=[a b;c d]，A⁻¹=(1/(ad-bc))·[d -b;-c a]，口诀“主对角换位，副对角变号，再除行列式”。\n例3：A=[2 1;1 1]，行列式=1，A⁻¹=[1 -1;-1 2]。验算 A·A⁻¹ 应得单位阵。\n矩阵方程 AX=B 的解 X=A⁻¹B（左乘逆矩阵，顺序不能换）。\n易错点：①D=0 时不能用克莱姆法则（无解或无穷多解）；②Dᵢ 换错列；③逆矩阵副对角忘变号。"
+  },
+  {
+   "title": "高数计算成套1·极限（18题）",
+   "body": "方法：先分解约分，再想两个重要极限 sin u/u→1、(1+1/u)^u→e。每题先自己算，再看解。\n\n题1：求 lim(x→1) (x²-3x+2)/(x-1)。\n解：分子因式分解：x²-3x+2=(x-1)(x-2)。约去 (x-1) 得 x-2，代入 x=1，极限=-1。\n\n题2：求 lim(x→2) (x²-5x+6)/(x-2)。\n解：分子因式分解：x²-5x+6=(x-2)(x-3)。约去 (x-2) 得 x-3，代入 x=2，极限=-1。\n\n题3：求 lim(x→3) (x²-4x+3)/(x-3)。\n解：分子因式分解：x²-4x+3=(x-3)(x-1)。约去 (x-3) 得 x-1，代入 x=3，极限=2。\n\n题4：求 lim(x→0) (x²-4x+0)/(x-0)。\n解：分子因式分解：x²-4x+0=(x-0)(x-4)。约去 (x-0) 得 x-4，代入 x=0，极限=-4。\n\n题5：求 lim(x→2) (x²-7x+10)/(x-2)。\n解：分子因式分解：x²-7x+10=(x-2)(x-5)。约去 (x-2) 得 x-5，代入 x=2，极限=-3。\n\n题6：求 lim(x→4) (x²-6x+8)/(x-4)。\n解：分子因式分解：x²-6x+8=(x-4)(x-2)。约去 (x-4) 得 x-2，代入 x=4，极限=2。\n\n题7：求 lim(x→0) sin(2x)/x。\n解：用重要极限 lim sin u/u=1。把分子分母凑成 2·sin(2x)/(2x)，极限=2。\n\n题8：求 lim(x→0) sin(3x)/x。\n解：用重要极限 lim sin u/u=1。把分子分母凑成 3·sin(3x)/(3x)，极限=3。\n\n题9：求 lim(x→0) sin(5x)/x。\n解：用重要极限 lim sin u/u=1。把分子分母凑成 5·sin(5x)/(5x)，极限=5。\n\n题10：求 lim(x→0) sin(1/2x)/x。\n解：用重要极限 lim sin u/u=1。把分子分母凑成 1/2·sin(1/2x)/(1/2x)，极限=1/2。\n\n题11：求 lim(x→0) sin(4x)/x。\n解：用重要极限 lim sin u/u=1。把分子分母凑成 4·sin(4x)/(4x)，极限=4。\n\n题12：求 lim(x→0) sin(6x)/x。\n解：用重要极限 lim sin u/u=1。把分子分母凑成 6·sin(6x)/(6x)，极限=6。\n\n题13：求 lim(x→∞) (1+1/x)^x。\n解：用重要极限 (1+1/u)^u→e。原式=[(1+1/x)^(x/1)]^1，括号内→e，所以极限=e^1。\n\n题14：求 lim(x→∞) (1+2/x)^x。\n解：用重要极限 (1+1/u)^u→e。原式=[(1+2/x)^(x/2)]^2，括号内→e，所以极限=e^2。\n\n题15：求 lim(x→∞) (1+3/x)^x。\n解：用重要极限 (1+1/u)^u→e。原式=[(1+3/x)^(x/3)]^3，括号内→e，所以极限=e^3。\n\n题16：求 lim(x→∞) (1+-1/x)^x。\n解：用重要极限 (1+1/u)^u→e。原式=[(1+-1/x)^(x/-1)]^-1，括号内→e，所以极限=e^-1。\n\n题17：求 lim(x→∞) (1+4/x)^x。\n解：用重要极限 (1+1/u)^u→e。原式=[(1+4/x)^(x/4)]^4，括号内→e，所以极限=e^4。\n\n题18：求 lim(x→∞) (1+5/x)^x。\n解：用重要极限 (1+1/u)^u→e。原式=[(1+5/x)^(x/5)]^5，括号内→e，所以极限=e^5。"
+  },
+  {
+   "title": "高数计算成套2·导数（18题）",
+   "body": "方法：幂函数降次、复合函数链式（外导乘内导）、乘积法则两项相加。\n\n题1：求 y=2x^3 的导数。\n解：幂函数求导：(2x^3)'=2·3x^2=6x^2。\n\n题2：求 y=1x^4 的导数。\n解：幂函数求导：(1x^4)'=1·4x^3=4x^3。\n\n题3：求 y=3x^5 的导数。\n解：幂函数求导：(3x^5)'=3·5x^4=15x^4。\n\n题4：求 y=5x^2 的导数。\n解：幂函数求导：(5x^2)'=5·2x^1=10x^1。\n\n题5：求 y=1x^6 的导数。\n解：幂函数求导：(1x^6)'=1·6x^5=6x^5。\n\n题6：求 y=4x^3 的导数。\n解：幂函数求导：(4x^3)'=4·3x^2=12x^2。\n\n题7：求 y=(2x+1)³ 的导数。\n解：链式法则：外层三次方求导得 3(2x+1)²，再乘内层导数 2，得 6(2x+1)²。\n\n题8：求 y=(3x+2)³ 的导数。\n解：链式法则：外层三次方求导得 3(3x+2)²，再乘内层导数 3，得 9(3x+2)²。\n\n题9：求 y=(1x+4)³ 的导数。\n解：链式法则：外层三次方求导得 3(1x+4)²，再乘内层导数 1，得 3(1x+4)²。\n\n题10：求 y=(5x+0)³ 的导数。\n解：链式法则：外层三次方求导得 3(5x+0)²，再乘内层导数 5，得 15(5x+0)²。\n\n题11：求 y=(2x+3)³ 的导数。\n解：链式法则：外层三次方求导得 3(2x+3)²，再乘内层导数 2，得 6(2x+3)²。\n\n题12：求 y=(4x+1)³ 的导数。\n解：链式法则：外层三次方求导得 3(4x+1)²，再乘内层导数 4，得 12(4x+1)²。\n\n题13：求 y=x·e^(1x) 的导数。\n解：乘积法则：y'=1·e^(1x)+x·1e^(1x)=e^(1x)(1+1x)。\n\n题14：求 y=x·e^(2x) 的导数。\n解：乘积法则：y'=1·e^(2x)+x·2e^(2x)=e^(2x)(1+2x)。\n\n题15：求 y=x·e^(3x) 的导数。\n解：乘积法则：y'=1·e^(3x)+x·3e^(3x)=e^(3x)(1+3x)。\n\n题16：求 y=x·e^(4x) 的导数。\n解：乘积法则：y'=1·e^(4x)+x·4e^(4x)=e^(4x)(1+4x)。\n\n题17：求 y=x·e^(5x) 的导数。\n解：乘积法则：y'=1·e^(5x)+x·5e^(5x)=e^(5x)(1+5x)。\n\n题18：求 y=x·e^(6x) 的导数。\n解：乘积法则：y'=1·e^(6x)+x·6e^(6x)=e^(6x)(1+6x)。"
+  },
+  {
+   "title": "高数计算成套3·积分（18题）",
+   "body": "方法：不定积分别忘 +C；定积分先求原函数再代上下限；乘积型用分部积分，选 u 的顺序：对数、反三角、幂、三角、指数。\n\n题1：求 ∫3x^2dx。\n解：幂函数积分升一次再除以新次数：∫3x^2dx=1x^3+C。别忘 +C。\n\n题2：求 ∫1x^3dx。\n解：幂函数积分升一次再除以新次数：∫1x^3dx=1/4x^4+C。别忘 +C。\n\n题3：求 ∫4x^1dx。\n解：幂函数积分升一次再除以新次数：∫4x^1dx=2x^2+C。别忘 +C。\n\n题4：求 ∫2x^4dx。\n解：幂函数积分升一次再除以新次数：∫2x^4dx=2/5x^5+C。别忘 +C。\n\n题5：求 ∫1x^5dx。\n解：幂函数积分升一次再除以新次数：∫1x^5dx=1/6x^6+C。别忘 +C。\n\n题6：求 ∫6x^2dx。\n解：幂函数积分升一次再除以新次数：∫6x^2dx=2x^3+C。别忘 +C。\n\n题7：求 ∫[0→1] x²dx。\n解：原函数 x³/3，代入上下限：1³/3-0³/3=1/3。\n\n题8：求 ∫[1→2] x²dx。\n解：原函数 x³/3，代入上下限：2³/3-1³/3=7/3。\n\n题9：求 ∫[0→2] x²dx。\n解：原函数 x³/3，代入上下限：2³/3-0³/3=8/3。\n\n题10：求 ∫[2→3] x²dx。\n解：原函数 x³/3，代入上下限：3³/3-2³/3=19/3。\n\n题11：求 ∫[0→3] x²dx。\n解：原函数 x³/3，代入上下限：3³/3-0³/3=9。\n\n题12：求 ∫[1→3] x²dx。\n解：原函数 x³/3，代入上下限：3³/3-1³/3=26/3。\n\n题13：求 ∫x·e^(1x)dx（分部积分）。\n解：设 u=x，dv=e^(1x)dx，则 v=e^(1x)/1。原式=x·e^(1x)/1-∫e^(1x)/1dx=e^(1x)(1x-1)/1+C。\n\n题14：求 ∫x·e^(2x)dx（分部积分）。\n解：设 u=x，dv=e^(2x)dx，则 v=e^(2x)/2。原式=x·e^(2x)/2-∫e^(2x)/2dx=e^(2x)(2x-1)/4+C。\n\n题15：求 ∫x·e^(3x)dx（分部积分）。\n解：设 u=x，dv=e^(3x)dx，则 v=e^(3x)/3。原式=x·e^(3x)/3-∫e^(3x)/3dx=e^(3x)(3x-1)/9+C。\n\n题16：求 ∫x·e^(4x)dx（分部积分）。\n解：设 u=x，dv=e^(4x)dx，则 v=e^(4x)/4。原式=x·e^(4x)/4-∫e^(4x)/4dx=e^(4x)(4x-1)/16+C。\n\n题17：求 ∫x·e^(5x)dx（分部积分）。\n解：设 u=x，dv=e^(5x)dx，则 v=e^(5x)/5。原式=x·e^(5x)/5-∫e^(5x)/5dx=e^(5x)(5x-1)/25+C。\n\n题18：求 ∫x·e^(6x)dx（分部积分）。\n解：设 u=x，dv=e^(6x)dx，则 v=e^(6x)/6。原式=x·e^(6x)/6-∫e^(6x)/6dx=e^(6x)(6x-1)/36+C。"
+  },
+  {
+   "title": "高数计算成套4·多元函数（18题）",
+   "body": "方法：偏导就是“只动一个变量，另一个当常数”；矩形区域二重积分可拆成两个定积分相乘。\n\n题1：z=2x²y+3xy²，求 ∂z/∂x、∂z/∂y。\n解：对 x 求偏导时把 y 当常数：∂z/∂x=4xy+3y²。对 y 求偏导时把 x 当常数：∂z/∂y=2x²+6xy。\n\n题2：z=1x²y+4xy²，求 ∂z/∂x、∂z/∂y。\n解：对 x 求偏导时把 y 当常数：∂z/∂x=2xy+4y²。对 y 求偏导时把 x 当常数：∂z/∂y=1x²+8xy。\n\n题3：z=3x²y+2xy²，求 ∂z/∂x、∂z/∂y。\n解：对 x 求偏导时把 y 当常数：∂z/∂x=6xy+2y²。对 y 求偏导时把 x 当常数：∂z/∂y=3x²+4xy。\n\n题4：z=4x²y+1xy²，求 ∂z/∂x、∂z/∂y。\n解：对 x 求偏导时把 y 当常数：∂z/∂x=8xy+1y²。对 y 求偏导时把 x 当常数：∂z/∂y=4x²+2xy。\n\n题5：z=2x²y+5xy²，求 ∂z/∂x、∂z/∂y。\n解：对 x 求偏导时把 y 当常数：∂z/∂x=4xy+5y²。对 y 求偏导时把 x 当常数：∂z/∂y=2x²+10xy。\n\n题6：z=5x²y+2xy²，求 ∂z/∂x、∂z/∂y。\n解：对 x 求偏导时把 y 当常数：∂z/∂x=10xy+2y²。对 y 求偏导时把 x 当常数：∂z/∂y=5x²+4xy。\n\n题7：求 ∬xy dxdy，区域为矩形 [1,1]×[0,1]。\n解：矩形区域可分离：∫[1→1]x dx · ∫[0→1]y dy = 0·(1/2)=0。\n\n题8：求 ∬xy dxdy，区域为矩形 [0,2]×[0,1]。\n解：矩形区域可分离：∫[0→2]x dx · ∫[0→1]y dy = 2·(1/2)=1。\n\n题9：求 ∬xy dxdy，区域为矩形 [1,3]×[0,1]。\n解：矩形区域可分离：∫[1→3]x dx · ∫[0→1]y dy = 4·(1/2)=2。\n\n题10：求 ∬xy dxdy，区域为矩形 [0,1]×[0,1]。\n解：矩形区域可分离：∫[0→1]x dx · ∫[0→1]y dy = 1/2·(1/2)=1/4。\n\n题11：求 ∬xy dxdy，区域为矩形 [2,4]×[0,1]。\n解：矩形区域可分离：∫[2→4]x dx · ∫[0→1]y dy = 6·(1/2)=3。\n\n题12：求 ∬xy dxdy，区域为矩形 [0,3]×[0,1]。\n解：矩形区域可分离：∫[0→3]x dx · ∫[0→1]y dy = 9/2·(1/2)=9/4。\n\n题13：z=ln(2x+y)，求 ∂z/∂x。\n解：链式法则：∂z/∂x=2/(2x+y)。\n\n题14：z=ln(3x+y)，求 ∂z/∂x。\n解：链式法则：∂z/∂x=3/(3x+y)。\n\n题15：z=ln(4x+y)，求 ∂z/∂x。\n解：链式法则：∂z/∂x=4/(4x+y)。\n\n题16：z=ln(5x+y)，求 ∂z/∂x。\n解：链式法则：∂z/∂x=5/(5x+y)。\n\n题17：z=ln(6x+y)，求 ∂z/∂x。\n解：链式法则：∂z/∂x=6/(6x+y)。\n\n题18：z=ln(7x+y)，求 ∂z/∂x。\n解：链式法则：∂z/∂x=7/(7x+y)。"
+  },
+  {
+   "title": "高数计算成套5·微分方程（18题）",
+   "body": "方法：先分类——可分离变量、一阶线性、二阶常系数（写特征方程看根：两不等实根/重根/共轭复根）。\n\n题1：解微分方程 y'=2y，y(0)=1。\n解：分离变量 dy/y=2dx，两边积分 ln|y|=2x+C，y=Ce^(2x)。代入 y(0)=1 得 C=1，y=e^(2x)。\n\n题2：解微分方程 y'=3y，y(0)=1。\n解：分离变量 dy/y=3dx，两边积分 ln|y|=3x+C，y=Ce^(3x)。代入 y(0)=1 得 C=1，y=e^(3x)。\n\n题3：解微分方程 y'=4y，y(0)=1。\n解：分离变量 dy/y=4dx，两边积分 ln|y|=4x+C，y=Ce^(4x)。代入 y(0)=1 得 C=1，y=e^(4x)。\n\n题4：解微分方程 y'=5y，y(0)=1。\n解：分离变量 dy/y=5dx，两边积分 ln|y|=5x+C，y=Ce^(5x)。代入 y(0)=1 得 C=1，y=e^(5x)。\n\n题5：解微分方程 y'=1y，y(0)=1。\n解：分离变量 dy/y=1dx，两边积分 ln|y|=1x+C，y=Ce^(1x)。代入 y(0)=1 得 C=1，y=e^(1x)。\n\n题6：解微分方程 y'=6y，y(0)=1。\n解：分离变量 dy/y=6dx，两边积分 ln|y|=6x+C，y=Ce^(6x)。代入 y(0)=1 得 C=1，y=e^(6x)。\n\n题7：解 y'+1y=0 的通解。\n解：特征方程 r+1=0，r=-1，通解 y=Ce^(-1x)。\n\n题8：解 y'+2y=0 的通解。\n解：特征方程 r+2=0，r=-2，通解 y=Ce^(-2x)。\n\n题9：解 y'+3y=0 的通解。\n解：特征方程 r+3=0，r=-3，通解 y=Ce^(-3x)。\n\n题10：解 y'+4y=0 的通解。\n解：特征方程 r+4=0，r=-4，通解 y=Ce^(-4x)。\n\n题11：解 y'+5y=0 的通解。\n解：特征方程 r+5=0，r=-5，通解 y=Ce^(-5x)。\n\n题12：解 y'+6y=0 的通解。\n解：特征方程 r+6=0，r=-6，通解 y=Ce^(-6x)。\n\n题13：求 y''+(-3)y'+(2)y=0 的通解。\n解：特征方程 r²+(-3)r+(2)=0 的根 r₁=1，r₂=2，通解 y=C₁e^(1x)+C₂e^(2x)。\n\n题14：求 y''+(-2)y'+(-3)y=0 的通解。\n解：特征方程 r²+(-2)r+(-3)=0 的根 r₁=-1，r₂=3，通解 y=C₁e^(-1x)+C₂e^(3x)。\n\n题15：求 y''+(-4)y'+(4)y=0 的通解。\n解：特征方程 r²+(-4)r+(4)=0 有重根 r=2，通解 y=(C₁+C₂x)e^(2x)。\n\n题16：求 y''+(5)y'+(6)y=0 的通解。\n解：特征方程 r²+(5)r+(6)=0 的根 r₁=-2，r₂=-3，通解 y=C₁e^(-2x)+C₂e^(-3x)。\n\n题17：求 y''+(-4)y'+(0)y=0 的通解。\n解：特征方程 r²+(-4)r+(0)=0 的根 r₁=0，r₂=4，通解 y=C₁e^(0x)+C₂e^(4x)。\n\n题18：求 y''+(-2)y'+(1)y=0 的通解。\n解：特征方程 r²+(-2)r+(1)=0 有重根 r=1，通解 y=(C₁+C₂x)e^(1x)。"
+  },
+  {
+   "title": "高数计算成套6·级数（18题）",
+   "body": "方法：先认类型——等比看公比、p 级数看 p、幂级数求 R 再判端点。\n\n题1：求级数 ∑(1/2)ⁿ（n 从 0 开始）的和。\n解：等比级数公比 1/2，|公比|<1 收敛，和=1/(1-(1/2))=2。\n\n题2：求级数 ∑(1/3)ⁿ（n 从 0 开始）的和。\n解：等比级数公比 1/3，|公比|<1 收敛，和=1/(1-(1/3))=3/2。\n\n题3：求级数 ∑(2/3)ⁿ（n 从 0 开始）的和。\n解：等比级数公比 2/3，|公比|<1 收敛，和=1/(1-(2/3))=3。\n\n题4：求级数 ∑(-1/2)ⁿ（n 从 0 开始）的和。\n解：等比级数公比 -1/2，|公比|<1 收敛，和=1/(1-(-1/2))=2/3。\n\n题5：求级数 ∑(1/4)ⁿ（n 从 0 开始）的和。\n解：等比级数公比 1/4，|公比|<1 收敛，和=1/(1-(1/4))=4/3。\n\n题6：求级数 ∑(3/4)ⁿ（n 从 0 开始）的和。\n解：等比级数公比 3/4，|公比|<1 收敛，和=1/(1-(3/4))=4。\n\n题7：判断 ∑1/n^2 收敛还是发散。\n解：p 级数：p>1 收敛，p≤1 发散。这里 p=2，所以收敛。\n\n题8：判断 ∑1/n^3 收敛还是发散。\n解：p 级数：p>1 收敛，p≤1 发散。这里 p=3，所以收敛。\n\n题9：判断 ∑1/n^1 收敛还是发散。\n解：p 级数：p>1 收敛，p≤1 发散。这里 p=1，所以发散。\n\n题10：判断 ∑1/n^4 收敛还是发散。\n解：p 级数：p>1 收敛，p≤1 发散。这里 p=4，所以收敛。\n\n题11：判断 ∑1/n^1/2 收敛还是发散。\n解：p 级数：p>1 收敛，p≤1 发散。这里 p=1/2，所以发散。\n\n题12：判断 ∑1/n^5 收敛还是发散。\n解：p 级数：p>1 收敛，p≤1 发散。这里 p=5，所以收敛。\n\n题13：求 ∑xⁿ/1ⁿ 的收敛半径。\n解：R=lim|aₙ/aₙ₊₁|=1。|x|<1 收敛，端点 x=±1 时通项不趋于 0，发散，收敛域 (-1,1)。\n\n题14：求 ∑xⁿ/2ⁿ 的收敛半径。\n解：R=lim|aₙ/aₙ₊₁|=2。|x|<2 收敛，端点 x=±2 时通项不趋于 0，发散，收敛域 (-2,2)。\n\n题15：求 ∑xⁿ/3ⁿ 的收敛半径。\n解：R=lim|aₙ/aₙ₊₁|=3。|x|<3 收敛，端点 x=±3 时通项不趋于 0，发散，收敛域 (-3,3)。\n\n题16：求 ∑xⁿ/4ⁿ 的收敛半径。\n解：R=lim|aₙ/aₙ₊₁|=4。|x|<4 收敛，端点 x=±4 时通项不趋于 0，发散，收敛域 (-4,4)。\n\n题17：求 ∑xⁿ/5ⁿ 的收敛半径。\n解：R=lim|aₙ/aₙ₊₁|=5。|x|<5 收敛，端点 x=±5 时通项不趋于 0，发散，收敛域 (-5,5)。\n\n题18：求 ∑xⁿ/6ⁿ 的收敛半径。\n解：R=lim|aₙ/aₙ₊₁|=6。|x|<6 收敛，端点 x=±6 时通项不趋于 0，发散，收敛域 (-6,6)。"
+  },
+  {
+   "title": "高数计算成套7·线性代数（18题）",
+   "body": "方法：二阶行列式主减副；克莱姆先算 D 再换列；逆矩阵口诀“主换位、副变号、除行列式”。\n\n题1：求行列式 |2 1; 1 3|。\n解：二阶行列式=主对角乘积-副对角乘积=2×3-1×1=5。\n\n题2：求行列式 |3 2; 1 4|。\n解：二阶行列式=主对角乘积-副对角乘积=3×4-2×1=10。\n\n题3：求行列式 |1 5; 2 3|。\n解：二阶行列式=主对角乘积-副对角乘积=1×3-5×2=-7。\n\n题4：求行列式 |4 1; 2 2|。\n解：二阶行列式=主对角乘积-副对角乘积=4×2-1×2=6。\n\n题5：求行列式 |5 3; 2 1|。\n解：二阶行列式=主对角乘积-副对角乘积=5×1-3×2=-1。\n\n题6：求行列式 |2 4; 3 5|。\n解：二阶行列式=主对角乘积-副对角乘积=2×5-4×3=-2。\n\n题7：用克莱姆法则解 1x+1y=3，1x+-1y=1。\n解：D=1×-1-1×1=-2。D₁=3×-1-1×1=-4，x=D₁/D=2。D₂=1×1-3×1=-2，y=D₂/D=1。\n\n题8：用克莱姆法则解 2x+1y=5，1x+3y=5。\n解：D=2×3-1×1=5。D₁=5×3-1×5=10，x=D₁/D=2。D₂=2×5-5×1=5，y=D₂/D=1。\n\n题9：用克莱姆法则解 3x+1y=7，1x+2y=5。\n解：D=3×2-1×1=5。D₁=7×2-1×5=9，x=D₁/D=9/5。D₂=3×5-7×1=8，y=D₂/D=8/5。\n\n题10：用克莱姆法则解 1x+2y=5，2x+1y=4。\n解：D=1×1-2×2=-3。D₁=5×1-2×4=-3，x=D₁/D=1。D₂=1×4-5×2=-6，y=D₂/D=2。\n\n题11：用克莱姆法则解 4x+1y=9，1x+3y=7。\n解：D=4×3-1×1=11。D₁=9×3-1×7=20，x=D₁/D=20/11。D₂=4×7-9×1=19，y=D₂/D=19/11。\n\n题12：用克莱姆法则解 2x+3y=8，3x+1y=5。\n解：D=2×1-3×3=-7。D₁=8×1-3×5=-7，x=D₁/D=1。D₂=2×5-8×3=-14，y=D₂/D=2。\n\n题13：求矩阵 [2 1; 1 1] 的逆矩阵。\n解：行列式=1。主对角换位、副对角变号再除以行列式：A⁻¹=(1/1)·[1 -1; -1 2]。\n\n题14：求矩阵 [3 1; 2 1] 的逆矩阵。\n解：行列式=1。主对角换位、副对角变号再除以行列式：A⁻¹=(1/1)·[1 -1; -2 3]。\n\n题15：求矩阵 [1 2; 3 4] 的逆矩阵。\n解：行列式=-2。主对角换位、副对角变号再除以行列式：A⁻¹=(1/-2)·[4 -2; -3 1]。\n\n题16：求矩阵 [4 2; 1 1] 的逆矩阵。\n解：行列式=2。主对角换位、副对角变号再除以行列式：A⁻¹=(1/2)·[1 -2; -1 4]。\n\n题17：求矩阵 [5 2; 2 1] 的逆矩阵。\n解：行列式=1。主对角换位、副对角变号再除以行列式：A⁻¹=(1/1)·[1 -2; -2 5]。\n\n题18：求矩阵 [3 2; 1 2] 的逆矩阵。\n解：行列式=4。主对角换位、副对角变号再除以行列式：A⁻¹=(1/4)·[2 -2; -1 3]。"
+  },
+  {
+   "title": "高数计算成套8·概率初步（18题）",
+   "body": "方法：古典概率数个数；独立事件相乘；期望是加权平均。\n\n题1：袋中有 6 个球，其中 2 个红球，任取 1 个是红球的概率？\n解：古典概率=有利数/总数=2/6=1/3。\n\n题2：袋中有 10 个球，其中 3 个红球，任取 1 个是红球的概率？\n解：古典概率=有利数/总数=3/10=3/10。\n\n题3：袋中有 4 个球，其中 1 个红球，任取 1 个是红球的概率？\n解：古典概率=有利数/总数=1/4=1/4。\n\n题4：袋中有 20 个球，其中 5 个红球，任取 1 个是红球的概率？\n解：古典概率=有利数/总数=5/20=1/4。\n\n题5：袋中有 8 个球，其中 3 个红球，任取 1 个是红球的概率？\n解：古典概率=有利数/总数=3/8=3/8。\n\n题6：袋中有 10 个球，其中 7 个红球，任取 1 个是红球的概率？\n解：古典概率=有利数/总数=7/10=7/10。\n\n题7：A、B 独立，P(A)=1/2，P(B)=1/3，求 P(AB)。\n解：独立事件概率相乘：P(AB)=1/2×1/3=1/6。\n\n题8：A、B 独立，P(A)=1/4，P(B)=1/2，求 P(AB)。\n解：独立事件概率相乘：P(AB)=1/4×1/2=1/8。\n\n题9：A、B 独立，P(A)=2/3，P(B)=1/2，求 P(AB)。\n解：独立事件概率相乘：P(AB)=2/3×1/2=1/3。\n\n题10：A、B 独立，P(A)=1/5，P(B)=2/5，求 P(AB)。\n解：独立事件概率相乘：P(AB)=1/5×2/5=2/25。\n\n题11：A、B 独立，P(A)=3/4，P(B)=1/3，求 P(AB)。\n解：独立事件概率相乘：P(AB)=3/4×1/3=1/4。\n\n题12：A、B 独立，P(A)=1/6，P(B)=1/2，求 P(AB)。\n解：独立事件概率相乘：P(AB)=1/6×1/2=1/12。\n\n题13：随机变量分布：P(X=0)=1/2，P(X=2)=1/2，求期望 E(X)。\n解：期望=取值×概率求和=1。\n\n题14：随机变量分布：P(X=1)=1/3，P(X=4)=2/3，求期望 E(X)。\n解：期望=取值×概率求和=3。\n\n题15：随机变量分布：P(X=0)=1/4，P(X=4)=3/4，求期望 E(X)。\n解：期望=取值×概率求和=3。\n\n题16：随机变量分布：P(X=2)=1/2，P(X=6)=1/2，求期望 E(X)。\n解：期望=取值×概率求和=4。\n\n题17：随机变量分布：P(X=1)=1/2，P(X=3)=1/2，求期望 E(X)。\n解：期望=取值×概率求和=2。\n\n题18：随机变量分布：P(X=0)=2/3，P(X=3)=1/3，求期望 E(X)。\n解：期望=取值×概率求和=1。"
+  },
+  {
+   "title": "英语阅读专项1·普通阅读（四选一）",
+   "body": "Passage: Many students say they have no time to exercise. However, research shows that even a twenty-minute walk after lunch can improve memory and mood. The key is not to wait for a free hour, but to use small pieces of time. Walking to the library, taking the stairs, or stretching between classes all count. What matters is doing it every day.\nQ1. What does research show about a short walk? A. It wastes study time. B. It improves memory and mood. C. It must last an hour. D. It replaces sleep.\nQ2. The writer suggests students should ____. A. wait for a free hour B. use small pieces of time C. stop taking classes D. walk only on weekends\n答案与讲解：Q1 选 B，原文第二句直接给出。Q2 选 B，第三句 The key is not to wait... but to use small pieces of time。做阅读先找原文对应句，不要凭感觉。"
+  },
+  {
+   "title": "英语阅读专项2·阅读填空题（考纲第三篇题型）",
+   "body": "题型说明：短文中有 5 个空，从 6 个选项中选 5 个填入，使短文通顺。先通读抓主线，再看空前空后的逻辑词（but, so, for example, however）。\nPassage: Online learning is convenient, but it needs self-control. (1)____, students can watch lessons at any time. (2)____, without a teacher nearby, some students stop after a few days. To solve this problem, set a fixed study time every day. (3)____, tell a friend your plan so that someone can check on you.\nOptions: A. On the one hand B. On the other hand C. In addition D. As a result E. For example F. In the end\n答案：(1)A (2)B (3)C。讲解：先讲好处用 On the one hand，转折讲问题用 On the other hand，再补充办法用 In addition。逻辑词就是路标。"
+  },
+  {
+   "title": "英语阅读专项3·匹配题（考纲第四篇题型）",
+   "body": "题型说明：左栏 5 个句子，右栏 7 个选项，选出意思匹配的。先划关键词（数字、专有名词、否定词），再逐个回原文定位。\n1. The library opens at eight in the morning. 2. Students must return books within thirty days. 3. The reading room is on the third floor. 4. You cannot eat in the library. 5. The library closes earlier on Sunday.\nA. Food is not allowed inside. B. It opens at 8 a.m. C. Borrowed books should be brought back in a month. D. It shuts sooner on Sundays. E. The reading room is upstairs on floor three. F. It opens at nine. G. Books can be kept for a year.\n答案：1-B，2-C，3-E，4-A，5-D。讲解：thirty days=within a month，cannot eat=not allowed，匹配题考同义替换，不考原词照抄。"
+  },
+  {
+   "title": "英语阅读专项4·限时整组方法",
+   "body": "重庆专升本阅读 40 分，四篇。建议用时：每篇 8-10 分钟，先题后文。\n步骤：①先看题干划关键词；②回原文定位关键词所在句；③选项与原文比对，排除偷换概念、扩大范围、无中生有；④主旨题看首尾段；⑤词义题看上下文，不看生词本身。\n常见陷阱：选项里有原文原词但意思被改；绝对词 must/never/all 往往错；与原文一字不差的选项反而要警惕（正确答案多为同义改写）。\n练习安排：每周做 2 组四篇限时，做完逐题写出“原文哪一句证明”，错题进错题本。"
+  },
+  {
+   "title": "英语听力专项·判断正误题型（考纲题型，课内原来没有）",
+   "body": "题型说明：听一段对话/独白，判断句子 True 还是 False。听前先读题，划出数字、时间、地点、否定词；听时只抓这些点。\n听力原文（先遮住，听朗读或自己读）：W: Excuse me, does the bus to the station leave at nine? M: It used to, but now it leaves at eight forty. W: Oh no, it is eight thirty already. M: Do not worry. The next one comes in twenty minutes.\n判断：1. The bus now leaves at nine. (False，改为 8:40) 2. It is 8:30 now. (True) 3. The next bus comes at 9:00. (False，20 分钟后是 8:50)\n讲解：判断正误最爱在数字和时间上设陷阱，used to（过去）与 now（现在）要分清。"
+  },
+  {
+   "title": "计算机补课1·新技术（电商/VR/AI/大数据/云/物联网/区块链）",
+   "body": "电子商务：通过网络进行商品交易，B2B 企业对企业、B2C 企业对消费者、C2C 消费者对消费者、O2O 线上到线下。\n虚拟现实 VR：用计算机生成三维虚拟环境，用户沉浸其中；增强现实 AR 是把虚拟信息叠加到真实场景。区别记：VR 全虚拟，AR 半叠加。\n人工智能 AI：让机器模拟人的智能，如语音识别、图像识别、机器学习、深度学习。\n大数据：数据量大、类型多、速度快、价值密度低（4V）。\n云计算：通过网络按需使用计算资源，SaaS 软件即服务、PaaS 平台即服务、IaaS 基础设施即服务。\n物联网 IoT：物物相连，靠传感器、RFID、网络把物品接入互联网。\n区块链：去中心化、不可篡改的分布式账本。\n应用题答法：给场景选技术并说明理由，如“仓库货物自动识别入库”→物联网+RFID；“手机扫码看家具摆在家里效果”→AR。"
+  },
+  {
+   "title": "计算机补课2·国产芯片与国产操作系统",
+   "body": "国产芯片：龙芯（CPU，LoongArch 架构）、鲲鹏（华为，服务器）、飞腾、兆芯、申威。记法：龙芯是自主指令集，鲲鹏飞腾多用于服务器和政企。\n国产操作系统：统信 UOS、麒麟 OS（银河麒麟）、鸿蒙 HarmonyOS（华为，分布式）。它们多基于 Linux 内核发展。\n为什么考：考纲要求了解信息技术自主可控。选择题常问“下列属于国产操作系统的是”，认准 UOS、麒麟、鸿蒙；Windows、macOS、Android 不是国产。\n计算思维：分解、模式识别、抽象、算法设计——把大问题拆小、找规律、抓本质、写步骤。"
+  },
+  {
+   "title": "计算机补课3·WPS 与 Office 差异点",
+   "body": "WPS 是国产办公软件（金山），包含 WPS 文字、WPS 表格、WPS 演示，对应 Word、Excel、PowerPoint。\n格式：WPS 可打开 .docx/.xlsx/.pptx，也可另存为这些格式；WPS 自有格式 .wps/.et/.dps。PDF 转换 WPS 内置免费功能较全。\n操作差异：界面布局、菜单位置、快捷键大体相近；函数名称与 Excel 基本兼容；宏在 WPS 中需注意版本支持差异。\n考试答法：题目问“在 WPS 表格中求和”步骤与 Excel 一样写 SUM 函数；问软件归属时答国产软件。"
+  },
+  {
+   "title": "计算机应用题成套1·Excel 操作步骤题",
+   "body": "应用题答题格式：写清“选区域→点菜单/输公式→确认”，一步一行。\n题1：A1:A10 求和放 A11。答：单击 A11，输入 =SUM(A1:A10)，回车。\n题2：B2:B20 平均分，保留一位小数。答：=ROUND(AVERAGE(B2:B20),1)。\n题3：统计 C 列中大于等于 60 的人数。答：=COUNTIF(C2:C41,\">=60\")。\n题4：按总分降序排名。答：选中数据区域→数据→排序→主要关键字选总分→降序→确定；名次列用 =RANK(总分单元格,总分区域)。\n题5：IF 判断及格：=IF(D2>=60,\"及格\",\"不及格\")，再向下填充。\n题6：VLOOKUP 按学号查姓名：=VLOOKUP(学号,数据区域,姓名所在列号,FALSE)，FALSE 表示精确匹配。\n易错：公式以 = 开头；区域冒号；文本条件加英文引号；相对/绝对引用 $ 的使用（填充时不变的区域加 $）。"
+  },
+  {
+   "title": "计算机应用题成套2·SQL 与数据库设计",
+   "body": "题1：建学生表 Student(sno 学号, sname 姓名, sage 年龄)。答：CREATE TABLE Student(sno CHAR(10) PRIMARY KEY, sname VARCHAR(20), sage INT);\n题2：查询年龄大于 18 的学生姓名。答：SELECT sname FROM Student WHERE sage>18;\n题3：按班级统计人数。答：SELECT class, COUNT(*) FROM Student GROUP BY class;\n题4：插入一条记录。答：INSERT INTO Student VALUES('001','张三',19);\n题5：把学号 001 的年龄改成 20。答：UPDATE Student SET sage=20 WHERE sno='001';\n题6：删除年龄小于 16 的记录。答：DELETE FROM Student WHERE sage<16;\n概念：主键唯一标识一行且不能为空；外键引用另一表主键；三范式解决数据冗余与更新异常。E-R 图：实体矩形、属性椭圆、联系菱形。"
+  },
+  {
+   "title": "计算机应用题成套3·网络组建与故障分析",
+   "body": "题1：宿舍 4 台电脑共享上网需要什么设备？答：宽带接入+路由器（或交换机），电脑用网线或 Wi-Fi 连接，路由器开启 DHCP 自动分配 IP。\n题2：IP 地址 192.168.1.10 属于哪类？答：C 类私有地址（192.168 开头），子网掩码默认 255.255.255.0。\n题3：能上 QQ 不能打开网页，可能原因？答：DNS 解析故障。检查 DNS 设置，改用公共 DNS 或重启路由器。\n题4：ping 127.0.0.1 通、ping 网关不通，问题在哪？答：本机协议栈正常，故障在到网关的链路：网线、网卡、路由器端口。\n故障排查顺序：物理连接→IP 配置→网关→DNS→应用。常用命令：ipconfig 看配置，ping 测连通，tracert 看路径。\n信息安全：防火墙、防病毒、数据备份、强密码、防范钓鱼；法律法规：《网络安全法》《数据安全法》《个人信息保护法》。"
+  },
+  {
+   "title": "计算机应用题成套4·程序填空与阅读",
+   "body": "题1：求 1 到 100 的和（Python）。s=0; for i in range(1,101): s+=i; print(s)。填空常考 range 上限不包含、累加变量初值 0、计数变量初值 0。\n题2：判断奇偶。if n%2==0: print('偶数') else: print('奇数')。% 是取余。\n题3：数组求最大值。先设 max=a[0]，逐个比较，大的换上。复杂度 O(n)。\n题4：冒泡排序 n 个数要比较几趟？n-1 趟，每趟把最大数沉到底。\n算法三特征：有穷性、确定性、可行性；输入输出。流程图：起止框圆角矩形、处理框矩形、判断框菱形、输入输出平行四边形。"
+  },
+  {
+   "title": "英语写作整篇1·邀请信（限时20分钟）",
+   "body": "题目：邀请外教参加学校英语角活动，说明时间地点内容。词数 100-120。\n先自己限时写，再对照范文。\n范文：Dear Mr. Smith, I am writing to invite you to join our English Corner this Friday afternoon. The activity will be held in Room 302 of the teaching building, starting at 3 p.m. We will talk about how to learn English well, and many students hope to hear your advice. Your presence will make the activity more interesting and helpful. Please let me know if you can come. I am looking forward to your reply. Yours sincerely, Li Ming\n自评清单：①三段齐全（邀请目的/细节/期待回复）②时间地点写清 ③时态以将来时为主 ④连接词自然（and, please）⑤词数达标、无整句中文式表达。"
+  },
+  {
+   "title": "英语写作整篇2·建议信",
+   "body": "题目：给朋友建议如何学好数学。\n范文要点：Dear Tom, I am glad to share some advice on learning maths. First, make sure you understand the basic concepts in class and take notes. Second, do exercises every day, because practice makes perfect. Third, when you meet a difficult problem, do not give up; ask your teacher or classmates for help. Finally, review your mistakes regularly so that you will not make them again. I hope these suggestions will help you. Best wishes, Li Hua\n自评清单：建议用 First/Second/Third/Finally 分层；每条建议后跟理由或做法；结尾祝福。"
+  },
+  {
+   "title": "英语写作整篇3·通知",
+   "body": "题目：写一则图书馆开放时间变更通知。\n范文：Notice: The school library will change its opening hours from next Monday. It will open from 8 a.m. to 10 p.m. on weekdays, and from 9 a.m. to 5 p.m. on weekends. Students are welcome to read and borrow books during these hours. Please keep quiet in the library. Thank you for your cooperation. The Library, December 31\n自评清单：标题 Notice、正文写清变更内容与生效时间、落款单位与日期；通知不用人称寒暄。"
+  },
+  {
+   "title": "英语写作整篇4·观点议论文",
+   "body": "题目：手机对学习利大于弊还是弊大于利。\n结构：观点句→两个理由（例子支撑）→让步一句→结论。\n范文骨架：In my opinion, mobile phones do more good than harm to our study. First, we can look up words and watch lessons anytime. Second, phones help us communicate with teachers quickly. Of course, playing games too much wastes time, but this is a problem of self-control, not of the phone itself. In short, used wisely, phones are good helpers.\n自评清单：首句亮观点；理由有例子；让步不推翻观点；结论呼应开头。"
+  },
+  {
+   "title": "机械实操1·零件图识读题组",
+   "body": "看零件图顺序：标题栏（名称/材料/比例）→主视图→其他视图→尺寸→技术要求。\n题1：主视图长 80、俯视图宽 40，零件长宽各多少？答：长 80mm、宽 40mm（主俯长对正、主左高平齐、俯左宽相等）。\n题2：尺寸 φ30H7 中 φ、30、H7 各表示什么？答：φ 直径符号，30 基本尺寸，H7 孔的公差带（基孔制）。\n题3：表面粗糙度 Ra3.2 与 Ra0.8 哪个更光滑？答：数值越小越光滑，Ra0.8 更光滑。\n题4：剖视图中剖面线方向有什么要求？答：同一零件各视图剖面线方向、间距一致；筋板纵剖不画剖面线。\n题5：螺纹 M20×1.5 表示什么？答：普通螺纹，公称直径 20mm，螺距 1.5mm，细牙。"
+  },
+  {
+   "title": "机械实操2·装配图识读与建模任务清单",
+   "body": "装配图看：装配关系、配合尺寸、零件序号与明细表、拆装顺序。\n题1：配合 φ40H7/g6 是什么配合？答：基孔制间隙配合（轴公差带在孔下方）。\n题2：明细表一般位于标题栏上方，序号与图中指引线对应。\n建模任务清单（SolidWorks 练手顺序）：①阶梯轴（旋转）②法兰盘（拉伸+孔阵列）③支架（拉伸+筋）④齿轮坯（拉伸+切除）⑤箱体（抽壳+孔）⑥简单装配（轴+轴承+齿轮配合）⑦出工程图并标注尺寸公差。\n每个任务验收：尺寸与图纸一致、特征树清晰、能改一个尺寸不报错。"
+  },
+  {
+   "title": "机械实操3·公差配合速判",
+   "body": "间隙配合：孔大轴小，能相对运动，如 H7/g6、H8/f7。\n过渡配合：可能间隙可能过盈，如 H7/k6、H7/n6，用于定位。\n过盈配合：孔小轴大，靠压装固定，如 H7/p6、H7/s6。\n基孔制：孔下偏差为 0（H）；基轴制：轴上偏差为 0（h）。优先选用基孔制。\n形位公差符号：直线度 —、平面度 ▱、圆度 ○、圆柱度、平行度 ∥、垂直度 ⊥、同轴度 ◎、对称度、位置度、圆跳动。\n答题法：先看基准制，再看轴公差带相对孔的位置判断配合类型。"
+  }
+ ],
+ "words": [],
+ "questions": [
+  {
+   "stem": "高数：lim(x→0) sin(2x)/(3x) = ?",
+   "options": [
+    "3/2",
+    "2/3",
+    "5",
+    "0"
+   ],
+   "answer": "B",
+   "explain": "重要极限 sin u/u→1，原式=(2/3)·sin(2x)/(2x)=2/3。"
+  },
+  {
+   "stem": "高数：lim(x→0) sin(3x)/(4x) = ?",
+   "options": [
+    "3/4",
+    "4/3",
+    "7",
+    "0"
+   ],
+   "answer": "A",
+   "explain": "重要极限 sin u/u→1，原式=(3/4)·sin(3x)/(3x)=3/4。"
+  },
+  {
+   "stem": "高数：lim(x→0) sin(1x)/(5x) = ?",
+   "options": [
+    "5",
+    "6",
+    "0",
+    "1/5"
+   ],
+   "answer": "D",
+   "explain": "重要极限 sin u/u→1，原式=(1/5)·sin(1x)/(1x)=1/5。"
+  },
+  {
+   "stem": "高数：lim(x→0) sin(4x)/(2x) = ?",
+   "options": [
+    "1/2",
+    "6",
+    "2",
+    "0"
+   ],
+   "answer": "C",
+   "explain": "重要极限 sin u/u→1，原式=(4/2)·sin(4x)/(4x)=2。"
+  },
+  {
+   "stem": "高数：lim(x→0) sin(5x)/(1x) = ?",
+   "options": [
+    "1/5",
+    "5",
+    "6",
+    "0"
+   ],
+   "answer": "B",
+   "explain": "重要极限 sin u/u→1，原式=(5/1)·sin(5x)/(5x)=5。"
+  },
+  {
+   "stem": "高数：lim(x→0) sin(2x)/(6x) = ?",
+   "options": [
+    "1/3",
+    "3",
+    "8",
+    "0"
+   ],
+   "answer": "A",
+   "explain": "重要极限 sin u/u→1，原式=(2/6)·sin(2x)/(2x)=1/3。"
+  },
+  {
+   "stem": "高数：函数 y=x^2 在 x=1 处的导数是？",
+   "options": [
+    "1",
+    "3",
+    "4",
+    "2"
+   ],
+   "answer": "D",
+   "explain": "y'=2x^1，代入 x=1 得 2。"
+  },
+  {
+   "stem": "高数：函数 y=x^3 在 x=1 处的导数是？",
+   "options": [
+    "2",
+    "4",
+    "3",
+    "9"
+   ],
+   "answer": "C",
+   "explain": "y'=3x^2，代入 x=1 得 3。"
+  },
+  {
+   "stem": "高数：函数 y=x^4 在 x=1 处的导数是？",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "16"
+   ],
+   "answer": "B",
+   "explain": "y'=4x^3，代入 x=1 得 4。"
+  },
+  {
+   "stem": "高数：函数 y=x^5 在 x=1 处的导数是？",
+   "options": [
+    "5",
+    "4",
+    "6",
+    "25"
+   ],
+   "answer": "A",
+   "explain": "y'=5x^4，代入 x=1 得 5。"
+  },
+  {
+   "stem": "高数：函数 y=x^6 在 x=1 处的导数是？",
+   "options": [
+    "5",
+    "7",
+    "36",
+    "6"
+   ],
+   "answer": "D",
+   "explain": "y'=6x^5，代入 x=1 得 6。"
+  },
+  {
+   "stem": "高数：函数 y=x^7 在 x=1 处的导数是？",
+   "options": [
+    "6",
+    "8",
+    "7",
+    "49"
+   ],
+   "answer": "C",
+   "explain": "y'=7x^6，代入 x=1 得 7。"
+  },
+  {
+   "stem": "高数：∫[0→2] 2x dx = ?",
+   "options": [
+    "5",
+    "4",
+    "2",
+    "6"
+   ],
+   "answer": "B",
+   "explain": "原函数 x²，代入得 2²-0=4。"
+  },
+  {
+   "stem": "高数：∫[0→3] 2x dx = ?",
+   "options": [
+    "9",
+    "7",
+    "3",
+    "11"
+   ],
+   "answer": "A",
+   "explain": "原函数 x²，代入得 3²-0=9。"
+  },
+  {
+   "stem": "高数：∫[0→4] 2x dx = ?",
+   "options": [
+    "9",
+    "4",
+    "18",
+    "16"
+   ],
+   "answer": "D",
+   "explain": "原函数 x²，代入得 4²-0=16。"
+  },
+  {
+   "stem": "高数：∫[0→5] 2x dx = ?",
+   "options": [
+    "11",
+    "5",
+    "25",
+    "27"
+   ],
+   "answer": "C",
+   "explain": "原函数 x²，代入得 5²-0=25。"
+  },
+  {
+   "stem": "高数：∫[0→6] 2x dx = ?",
+   "options": [
+    "13",
+    "36",
+    "6",
+    "38"
+   ],
+   "answer": "B",
+   "explain": "原函数 x²，代入得 6²-0=36。"
+  },
+  {
+   "stem": "高数：∫[0→7] 2x dx = ?",
+   "options": [
+    "49",
+    "15",
+    "7",
+    "51"
+   ],
+   "answer": "A",
+   "explain": "原函数 x²，代入得 7²-0=49。"
+  },
+  {
+   "stem": "高数：行列式 |2 1; 1 2| 的值是？",
+   "options": [
+    "6",
+    "1",
+    "5",
+    "3"
+   ],
+   "answer": "D",
+   "explain": "主对角乘积减副对角乘积：2×2-1×1=3。"
+  },
+  {
+   "stem": "高数：行列式 |3 1; 1 3| 的值是？",
+   "options": [
+    "11",
+    "6",
+    "8",
+    "10"
+   ],
+   "answer": "C",
+   "explain": "主对角乘积减副对角乘积：3×3-1×1=8。"
+  },
+  {
+   "stem": "高数：行列式 |1 2; 2 1| 的值是？",
+   "options": [
+    "0",
+    "-3",
+    "-5",
+    "5"
+   ],
+   "answer": "B",
+   "explain": "主对角乘积减副对角乘积：1×1-2×2=-3。"
+  },
+  {
+   "stem": "高数：行列式 |4 1; 1 1| 的值是？",
+   "options": [
+    "3",
+    "6",
+    "1",
+    "5"
+   ],
+   "answer": "A",
+   "explain": "主对角乘积减副对角乘积：4×1-1×1=3。"
+  },
+  {
+   "stem": "高数：行列式 |2 3; 1 1| 的值是？",
+   "options": [
+    "2",
+    "-3",
+    "5",
+    "-1"
+   ],
+   "answer": "D",
+   "explain": "主对角乘积减副对角乘积：2×1-3×1=-1。"
+  },
+  {
+   "stem": "高数：行列式 |5 1; 2 1| 的值是？",
+   "options": [
+    "6",
+    "1",
+    "3",
+    "7"
+   ],
+   "answer": "C",
+   "explain": "主对角乘积减副对角乘积：5×1-1×2=3。"
+  },
+  {
+   "stem": "英语：The report must be finished ____ Friday.",
+   "options": [
+    "until",
+    "by",
+    "since",
+    "for"
+   ],
+   "answer": "B",
+   "explain": "by+时间表示“不迟于”，must be finished by Friday 必须在周五前完成。"
+  },
+  {
+   "stem": "英语：He is used to ____ early.",
+   "options": [
+    "getting up",
+    "get up",
+    "gets up",
+    "got up"
+   ],
+   "answer": "A",
+   "explain": "be used to doing 表示习惯于做某事，后接动名词。"
+  },
+  {
+   "stem": "英语：The more you practice, ____ you will become.",
+   "options": [
+    "better",
+    "the best",
+    "best",
+    "the better"
+   ],
+   "answer": "D",
+   "explain": "the+比较级，the+比较级 句型。"
+  },
+  {
+   "stem": "英语：I look forward to ____ from you.",
+   "options": [
+    "hear",
+    "heard",
+    "hearing",
+    "hears"
+   ],
+   "answer": "C",
+   "explain": "look forward to 中 to 是介词，后接动名词。"
+  },
+  {
+   "stem": "英语：Neither the teacher nor the students ____ in the classroom.",
+   "options": [
+    "was",
+    "were",
+    "is",
+    "be"
+   ],
+   "answer": "B",
+   "explain": "neither...nor 就近原则，students 复数用 were。"
+  },
+  {
+   "stem": "英语：The book ____ I bought yesterday is interesting.",
+   "options": [
+    "that",
+    "what",
+    "who",
+    "whose"
+   ],
+   "answer": "A",
+   "explain": "先行词 book 指物，关系代词用 that/which。"
+  },
+  {
+   "stem": "英语：If it ____ tomorrow, we will stay at home.",
+   "options": [
+    "will rain",
+    "rained",
+    "would rain",
+    "rains"
+   ],
+   "answer": "D",
+   "explain": "if 条件句主将从现，从句用一般现在时。"
+  },
+  {
+   "stem": "英语：She has lived here ____ 2020.",
+   "options": [
+    "for",
+    "from",
+    "since",
+    "at"
+   ],
+   "answer": "C",
+   "explain": "since+时间点，for+时间段。"
+  },
+  {
+   "stem": "英语：The problem is too difficult for me ____.",
+   "options": [
+    "solving",
+    "to solve",
+    "solve",
+    "solved"
+   ],
+   "answer": "B",
+   "explain": "too...to... 太……而不能。"
+  },
+  {
+   "stem": "英语：____ he was tired, he kept working.",
+   "options": [
+    "Although",
+    "Because",
+    "Unless",
+    "So"
+   ],
+   "answer": "A",
+   "explain": "让步关系用 Although 尽管。"
+  },
+  {
+   "stem": "英语：Reading 40分在重庆专升本英语中占比最高，阅读题应先____。",
+   "options": [
+    "逐字翻译全文",
+    "先看选项猜答案",
+    "跳过不做",
+    "看题干划关键词再定位原文"
+   ],
+   "answer": "D",
+   "explain": "先题后文定位法最省时准确。"
+  },
+  {
+   "stem": "英语：听力判断正误题最常在____上设陷阱。",
+   "options": [
+    "生词拼写",
+    "语法时态名称",
+    "数字、时间和否定词",
+    "文章标题"
+   ],
+   "answer": "C",
+   "explain": "数字时间与否定是判断题高频陷阱。"
+  },
+  {
+   "stem": "计算机：下列属于国产操作系统的是？",
+   "options": [
+    "Windows",
+    "统信 UOS",
+    "macOS",
+    "iOS"
+   ],
+   "answer": "B",
+   "explain": "UOS、麒麟、鸿蒙是国产操作系统。"
+  },
+  {
+   "stem": "计算机：把虚拟信息叠加到真实场景的技术是？",
+   "options": [
+    "增强现实 AR",
+    "虚拟现实 VR",
+    "区块链",
+    "云计算"
+   ],
+   "answer": "A",
+   "explain": "AR 半叠加，VR 全虚拟。"
+  },
+  {
+   "stem": "计算机：B2C 电子商务指？",
+   "options": [
+    "企业对企业",
+    "消费者对消费者",
+    "线上到线下",
+    "企业对消费者"
+   ],
+   "answer": "D",
+   "explain": "B2C=Business to Consumer。"
+  },
+  {
+   "stem": "计算机：Excel 中统计大于等于60人数的函数是？",
+   "options": [
+    "SUMIF",
+    "AVERAGE",
+    "COUNTIF",
+    "MAX"
+   ],
+   "answer": "C",
+   "explain": "COUNTIF 按条件计数。"
+  },
+  {
+   "stem": "计算机：SQL 中按班级统计人数用？",
+   "options": [
+    "ORDER BY",
+    "GROUP BY",
+    "WHERE",
+    "LIMIT"
+   ],
+   "answer": "B",
+   "explain": "GROUP BY 分组统计。"
+  },
+  {
+   "stem": "计算机：能上QQ不能开网页，最可能故障是？",
+   "options": [
+    "DNS 解析",
+    "显示器",
+    "键盘",
+    "电源"
+   ],
+   "answer": "A",
+   "explain": "域名解析失败导致网页打不开。"
+  },
+  {
+   "stem": "计算机：192.168.1.1 属于？",
+   "options": [
+    "A类公有地址",
+    "B类公有地址",
+    "广播地址",
+    "C类私有地址"
+   ],
+   "answer": "D",
+   "explain": "192.168 开头是 C 类私有地址。"
+  },
+  {
+   "stem": "计算机：WPS 表格对应的 Office 软件是？",
+   "options": [
+    "Word",
+    "PowerPoint",
+    "Excel",
+    "Access"
+   ],
+   "answer": "C",
+   "explain": "WPS 表格对应 Excel。"
+  },
+  {
+   "stem": "计算机：物联网中自动识别货物常用？",
+   "options": [
+    "VR",
+    "RFID",
+    "AR",
+    "区块链"
+   ],
+   "answer": "B",
+   "explain": "RFID 射频识别用于自动识别。"
+  },
+  {
+   "stem": "计算机：主键的作用是？",
+   "options": [
+    "唯一标识一行且不能为空",
+    "可以重复",
+    "只能是数字",
+    "自动排序"
+   ],
+   "answer": "A",
+   "explain": "主键唯一且非空。"
+  },
+  {
+   "stem": "计算机：Python 中 range(1,101) 包含？",
+   "options": [
+    "1到101",
+    "0到100",
+    "0到101",
+    "1到100"
+   ],
+   "answer": "D",
+   "explain": "range 上限不包含。"
+  },
+  {
+   "stem": "计算机：大数据 4V 不包括？",
+   "options": [
+    "数据量大",
+    "类型多",
+    "速度慢",
+    "价值密度低"
+   ],
+   "answer": "C",
+   "explain": "4V 是量大、类多、速快、价值密度低。"
+  },
+  {
+   "stem": "机械：φ30H7 中 H7 表示？",
+   "options": [
+    "轴的公差带",
+    "孔的公差带",
+    "螺纹",
+    "粗糙度"
+   ],
+   "answer": "B",
+   "explain": "大写字母表示孔公差带，基孔制。"
+  },
+  {
+   "stem": "机械：Ra0.8 与 Ra3.2 哪个表面更光滑？",
+   "options": [
+    "Ra0.8",
+    "Ra3.2",
+    "一样",
+    "无法判断"
+   ],
+   "answer": "A",
+   "explain": "Ra 数值越小越光滑。"
+  },
+  {
+   "stem": "机械：H7/g6 属于？",
+   "options": [
+    "过盈配合",
+    "过渡配合",
+    "螺纹配合",
+    "间隙配合"
+   ],
+   "answer": "D",
+   "explain": "轴在孔下方，间隙配合。"
+  },
+  {
+   "stem": "机械：M20×1.5 中 1.5 表示？",
+   "options": [
+    "直径",
+    "长度",
+    "螺距",
+    "牙数"
+   ],
+   "answer": "C",
+   "explain": "M 后是公称直径，×后是螺距。"
+  },
+  {
+   "stem": "机械：主视图与俯视图的关系是？",
+   "options": [
+    "高平齐",
+    "长对正",
+    "宽相等",
+    "无关系"
+   ],
+   "answer": "B",
+   "explain": "主俯长对正，主左高平齐，俯左宽相等。"
+  },
+  {
+   "stem": "机械：基孔制中孔的下偏差是？",
+   "options": [
+    "0",
+    "正值",
+    "负值",
+    "不确定"
+   ],
+   "answer": "A",
+   "explain": "基孔制 H 下偏差为 0。"
+  }
+ ]
+}
