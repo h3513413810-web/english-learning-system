@@ -1,13 +1,1 @@
-{
-  "name": "项目管理",
-  "appVersion": "1.4.3",
-  "contentVersion": "1.1.0",
-  "minAppVersion": "1.4.0",
-  "packUrl": "https://gcore.jsdelivr.net/gh/h3513413810-web/english-learning-system@main/update/packs/pack-1.1.0.json",
-  "sha256": "ac1b9b6cbb8f12e90220545237771e980432a84564a888dc15b7c39d30e7ea25",
-  "apkUrl": "https://gcore.jsdelivr.net/gh/h3513413810-web/english-learning-system@main/update/apk/xiangmu-guanli-v1.4.3.apk",
-  "note": "课程内容 1.1.0：高数计算、英语阅读题型、计算机应用题、写作整篇、机械实操。",
-  "appVersionCode": 4,
-  "apkSha256": "7049f14bae1fb5caa8fc7bb3cbad133ec40462e25e587715a98f886774ae446a",
-  "apkNote": "APP 可以在软件里直接更新新版"
-}
+{"apkNote":"新增针对错题练习，围绕知识点多出题。","apkSha256":"7d9ce2eff5febbe06aa2692db9ed2734d12476139dc574ee7c0679bb9891b734","apkUrl":"https://gcore.jsdelivr.net/gh/h3513413810-web/english-learning-system@main/update/apk/xiangmu-guanli-v1.4.4.apk","appVersion":"1.4.4","appVersionCode":5,"contentVersion":"1.1.0","minAppVersion":"1.4.0","name":"项目管理","note":"课程内容 1.1.0：高数计算、英语阅读题型、计算机应用题、写作整篇、机械实操。","packUrl":"https://gcore.jsdelivr.net/gh/h3513413810-web/english-learning-system@main/update/packs/pack-1.1.0.json","sha256":"ac1b9b6cbb8f12e90220545237771e980432a84564a888dc15b7c39d30e7ea25"}
