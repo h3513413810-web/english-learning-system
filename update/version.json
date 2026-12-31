@@ -1,0 +1,10 @@
+{
+  "name": "项目管理",
+  "appVersion": "1.4.0",
+  "contentVersion": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "packUrl": "https://gcore.jsdelivr.net/gh/h3513413810-web/english-learning-system@main/update/packs/pack-1.0.0.json",
+  "sha256": "4e5216171494d51de73100d14d0e8325560b47238e22d858bc8be7a27bf1a0f5",
+  "apkUrl": "",
+  "note": "内容更新清单，课程内容；contentVersion 大于 APP 内置版本才会触发更新。发布新包：改 pack 内容、升 contentVersion、重算 sha256、上传到仓库 update/ 目录。"
+}
