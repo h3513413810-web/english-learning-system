@@ -1,12 +1,12 @@
 {
-  "apkNote": "修复APP内更新下载。",
-  "apkSha256": "1933233010b66154a02aba82ee4d30677d2d01a42dd3634c79d82c44420f5633",
-  "apkUrl": "https://gcore.jsdelivr.net/gh/h3513413810-web/english-learning-system@main/update/apk/xiangmu-guanli-v1.4.6.apk",
-  "appVersion": "1.4.6",
-  "appVersionCode": 7,
+  "apkNote": "改成专升本学习，界面换新。",
+  "apkSha256": "556c4a7fbac474e6622fa4f494be7bfb6c570e72e1bd74420d472d30c01126e1",
+  "apkUrl": "https://gcore.jsdelivr.net/gh/h3513413810-web/english-learning-system@main/update/apk/xiangmu-guanli-v1.5.0.apk",
+  "appVersion": "1.5.0",
+  "appVersionCode": 9,
   "contentVersion": "1.1.0",
   "minAppVersion": "1.4.0",
-  "name": "项目管理",
+  "name": "专升本学习",
   "note": "课程内容 1.1.0：高数计算、英语阅读题型、计算机应用题、写作整篇、机械实操。",
   "packUrl": "https://gcore.jsdelivr.net/gh/h3513413810-web/english-learning-system@main/update/packs/pack-1.1.0.json",
   "sha256": "ac1b9b6cbb8f12e90220545237771e980432a84564a888dc15b7c39d30e7ea25"
